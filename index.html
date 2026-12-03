@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>时区移民局</title>
+<style>
+  :root{
+    --led:#5bff9d;
+    --led-mid:#3ee07f;
+    --led-dim:#2c7a4d;
+    --led-pale:#b9ffcf;
+    --shell-hi:#2b3036;
+    --shell:#171a1d;
+    --shell-lo:#0b0d0f;
+    --screen:#030705;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 70% at 50% -10%, #1b1f23 0%, #0b0d0f 45%, #000 100%);
+    min-height:100vh;
+    padding:28px 16px 44px;
+    color:var(--led);
+    font-family:"Consolas","DejaVu Sans Mono","JetBrains Mono","PingFang SC","Microsoft YaHei",monospace;
+  }
+  .wrap{max-width:352px;margin:0 auto}
+
+  /* ---------- 机身 ---------- */
+  .device{
+    background:linear-gradient(180deg,var(--shell-hi) 0%, var(--shell) 18%, var(--shell-lo) 100%);
+    border-radius:28px;
+    padding:11px 13px 12px;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.12) inset,
+      0 -2px 0 rgba(0,0,0,.9) inset,
+      0 34px 60px -30px #000,
+      0 0 0 1px #000;
+    position:relative;
+  }
+  .grille{
+    height:7px;margin:1px 6px 10px;border-radius:4px;
+    background-image:radial-gradient(circle at 3px 3.5px, #000 1.4px, transparent 1.6px);
+    background-size:7px 7px;
+    opacity:.55;
+  }
+
+  /* ---------- 屏幕 ---------- */
+  .screen{
+    position:relative;overflow:hidden;
+    background:radial-gradient(130% 100% at 50% 0%, #06160d 0%, var(--screen) 72%);
+    border-radius:15px;
+    padding:13px 14px 14px;
+    box-shadow:0 0 0 1px #000 inset, 0 3px 22px rgba(0,0,0,.95) inset;
+  }
+  .screen::before{
+    content:'';position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:linear-gradient(102deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.015) 24%, transparent 38%);
+  }
+  .screen::after{
+    content:'';position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.26;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,.55) 0 1px, transparent 1px 3px);
+  }
+
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11.5px;letter-spacing:.08em;color:#4fbf7d;
+  }
+  .statusbar .l{display:flex;align-items:center;gap:6px;min-width:0}
+  .statusbar .l b{color:#8ff5b8;font-weight:400}
+  .dot{width:5px;height:5px;border-radius:50%;background:var(--led);box-shadow:0 0 7px var(--led);flex:none}
+  .ch{color:#2f7a4d;letter-spacing:.16em;font-size:10.5px}
+
+  .timewrap{display:flex;align-items:flex-start;margin-top:9px}
+  .led{
+    position:relative;
+    font-size:clamp(62px,20.5vw,86px);line-height:.92;letter-spacing:.01em;
+    color:var(--led);font-variant-numeric:tabular-nums;
+    text-shadow:0 0 9px rgba(91,255,157,.55), 0 0 34px rgba(91,255,157,.22);
+  }
+  .led::after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(circle at 2.5px 2.5px, #000 1px, transparent 1.35px);
+    background-size:5px 5px;opacity:.55;
+  }
+  .led.swap{animation:swap .32s steps(2,end) 1}
+  @keyframes swap{0%{opacity:.25}50%{opacity:1}100%{opacity:1}}
+
+  .dayflag{
+    margin:6px 0 0 9px;font-size:10.5px;letter-spacing:.08em;color:#8ff5b8;
+    border:1px solid rgba(91,255,157,.4);border-radius:3px;padding:2px 5px;line-height:1;
+    opacity:0;
+  }
+  .dayflag.on{opacity:1}
+
+  .place{
+    margin-top:7px;font-size:11.5px;letter-spacing:.18em;color:#3f9f68;
+  }
+
+  .identity{
+    margin-top:13px;padding-top:12px;border-top:1px dashed rgba(91,255,157,.16);
+  }
+  .role{
+    font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+    font-size:26px;line-height:1.25;color:var(--led-pale);letter-spacing:.03em;
+    text-shadow:0 0 16px rgba(91,255,157,.3);
+  }
+  .line{
+    margin-top:7px;font-size:13px;line-height:1.85;color:#57b374;
+  }
+
+  .verdict{
+    margin-top:13px;padding:2px 0 2px 9px;font-size:15px;line-height:1.6;color:#8fe5a4;
+    border-left:2px solid rgba(91,255,157,.4);letter-spacing:.04em;
+  }
+  .verdict .ar{color:var(--led);margin-right:5px}
+  .verdict b{color:var(--led);font-weight:400}
+
+  .meter{display:flex;gap:4px;margin-top:12px}
+  .meter i{flex:1;height:4px;background:#0f291a}
+  .meter i.on{background:var(--led);box-shadow:0 0 9px rgba(91,255,157,.55)}
+  .level{
+    display:flex;align-items:baseline;gap:6px;margin-top:7px;
+    font-size:10.5px;letter-spacing:.14em;color:#2f7a4d;
+  }
+  .level b{color:#7fe3a0;font-weight:400;letter-spacing:.08em}
+
+  /* ---------- 按键 ---------- */
+  .keys{display:flex;gap:8px;margin-top:12px}
+  .keys button{
+    flex:1;padding:11px 0 9px;border:0;border-radius:9px;cursor:pointer;
+    background:linear-gradient(180deg,#2e3339,#191d21);
+    box-shadow:0 1px 0 rgba(255,255,255,.13) inset, 0 3px 0 #090b0d, 0 6px 12px rgba(0,0,0,.65);
+    color:#8e979f;font-family:inherit;font-size:10.5px;letter-spacing:.18em;
+    transition:transform .06s, box-shadow .06s, color .12s;
+  }
+  .keys button:active{
+    transform:translateY(2px);color:var(--led);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 1px 0 #090b0d;
+  }
+
+  /* ---------- 场景排 ---------- */
+  .modes{display:flex;gap:5px;margin-top:9px}
+  .modes button{
+    flex:1;padding:7px 0 6px;border:0;border-radius:6px;cursor:pointer;
+    background:#0d1013;color:#5c656b;font-family:inherit;font-size:10.5px;letter-spacing:.06em;
+    box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 1px 2px rgba(0,0,0,.6);
+    transition:.14s;
+  }
+  .modes button.on{
+    background:rgba(91,255,157,.14);color:var(--led);
+    box-shadow:0 0 0 1px rgba(91,255,157,.38) inset;
+  }
+
+  /* ---------- 预设条 ---------- */
+  .strip{
+    display:flex;gap:7px;overflow-x:auto;padding:16px 2px 6px;
+    scrollbar-width:none;
+  }
+  .strip::-webkit-scrollbar{display:none}
+  .preset{
+    flex:0 0 auto;min-width:66px;padding:8px 9px 7px;cursor:pointer;text-align:left;
+    background:rgba(255,255,255,.03);border:1px solid rgba(91,255,157,.14);
+    border-radius:7px;color:#4fbf7d;font-family:inherit;transition:.15s;
+  }
+  .preset .p-t{font-size:13px;letter-spacing:.02em;color:#7fe3a0;font-variant-numeric:tabular-nums}
+  .preset .p-n{font-size:10.5px;margin-top:3px;color:#3f8f60;white-space:nowrap}
+  .preset.on{background:rgba(91,255,157,.16);border-color:var(--led-mid)}
+  .preset.on .p-t{color:var(--led)}
+  .preset.on .p-n{color:#8ff5b8}
+
+  /* ---------- 设置 ---------- */
+  .set{
+    display:flex;gap:10px;margin-top:10px;padding-top:14px;
+    border-top:1px solid rgba(255,255,255,.05);
+  }
+  .f{flex:1;min-width:0}
+  .f label{display:block;font-size:10px;letter-spacing:.16em;color:#4a5259;margin-bottom:6px}
+  .f input,.f select{
+    width:100%;background:#0c0f12;border:1px solid #22272c;border-radius:7px;
+    color:#8fa3b3;font-family:inherit;font-size:13px;padding:8px 9px;appearance:none;
+  }
+  .f input:focus,.f select:focus{outline:none;border-color:#2f7b42;color:var(--led)}
+  .f select{
+    background-image:linear-gradient(45deg,transparent 50%,#4a5259 50%),linear-gradient(135deg,#4a5259 50%,transparent 50%);
+    background-position:calc(100% - 12px) 15px, calc(100% - 8px) 15px;
+    background-size:4px 4px,4px 4px;background-repeat:no-repeat;
+  }
+  .f input::-webkit-calendar-picker-indicator{display:none}
+
+  .hint{
+    text-align:center;font-size:11px;letter-spacing:.1em;color:#4d565d;
+    margin-top:18px;line-height:2;
+  }
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%);
+    background:var(--led);color:#04140a;font-size:12.5px;padding:8px 16px;border-radius:4px;
+    opacity:0;pointer-events:none;transition:.2s;z-index:20;letter-spacing:.06em;
+    font-family:"PingFang SC",sans-serif;
+  }
+  #toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="device">
+    <div class="grille"></div>
+
+    <div class="screen">
+      <div class="statusbar">
+        <span class="l"><span class="dot"></span>你在 <b id="hereName">上海</b> · <b id="wakeT">13:07</b></span>
+        <span class="ch" id="targetT">SET 08:00</span>
+      </div>
+
+      <div class="timewrap">
+        <div class="led" id="cityT">08:07</div>
+        <div class="dayflag" id="dayFlag">次日</div>
+      </div>
+
+      <div class="place" id="where">LONDON · UTC+0</div>
+
+      <div class="identity">
+        <div class="role" id="role">英国绅士</div>
+        <div class="line" id="line">红茶已经沏好，报纸就在门垫上。</div>
+      </div>
+
+      <div class="verdict" id="verdict"></div>
+
+      <div class="meter" id="meter"></div>
+      <div class="level"><span>离谱指数</span><span>·</span><b id="levelTxt">时区漂移</b></div>
+    </div>
+
+    <div class="keys">
+      <button id="kCity" type="button">CITY</button>
+      <button id="kNow" type="button">NOW</button>
+      <button id="kCopy" type="button">COPY</button>
+    </div>
+
+    <div class="modes" id="modes"></div>
+  </div>
+
+  <div class="strip" id="strip"></div>
+
+  <div class="set">
+    <div class="f">
+      <label id="timeLabel">起床时间</label>
+      <input type="time" id="wakeInput" value="13:07">
+    </div>
+    <div class="f">
+      <label>所在地</label>
+      <select id="hereSel"></select>
+    </div>
+  </div>
+
+  <div class="hint">点城市直接改签 · 换场景换说法 · CITY 随机 · NOW 用此刻<br>本机计算，不上传</div>
+</div>
+<div id="toast"></div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var first = true;
+
+  function dkey(tz) {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date());
+  }
+
+  TZ.init(function (v) {
+    $('hereName').textContent = v.hereName;
+    $('wakeT').textContent = v.hereTime;
+    $('cityT').textContent = v.cityTime;
+    $('where').textContent = v.cityEn + ' · ' + v.cityOffset;
+    $('role').textContent = v.role;
+    $('line').textContent = v.line;
+    $('verdict').innerHTML = v.verdictHtml;
+    $('levelTxt').textContent = v.levelName;
+    $('targetT').textContent = 'SET ' + v.sceneTarget;
+    $('timeLabel').textContent = v.sceneLabel + '时间';
+    var wi = $('wakeInput');
+    if (wi && document.activeElement !== wi) wi.value = v.hereTime;
+
+    var a = dkey(v.hereTz), b = dkey(v.cityTz);
+    var flag = b > a ? '次日' : b < a ? '前一日' : '';
+    var df = $('dayFlag');
+    df.textContent = flag;
+    df.className = 'dayflag' + (flag ? ' on' : '');
+
+    var m = $('meter'); m.innerHTML = '';
+    for (var i = 0; i < v.levelCount; i++) {
+      var bi = document.createElement('i');
+      if (i <= v.levelIndex) bi.className = 'on';
+      m.appendChild(bi);
+    }
+
+    var strip = $('strip'); strip.innerHTML = '';
+    v.chips.forEach(function (c) {
+      var b2 = document.createElement('button');
+      b2.type = 'button';
+      b2.className = 'preset' + (c.active ? ' on' : '');
+      b2.innerHTML = '<div class="p-t">' + c.time + '</div><div class="p-n">' + c.cn + '</div>';
+      b2.addEventListener('click', function () { TZ.setPick(c.tz); });
+      strip.appendChild(b2);
+    });
+
+    var modes = $('modes');
+    if (!modes.dataset.done) {
+      TZ.scenes.forEach(function (s) {
+        var mb = document.createElement('button');
+        mb.type = 'button'; mb.dataset.id = s.id; mb.textContent = s.label;
+        mb.addEventListener('click', function () { TZ.setScene(s.id); });
+        modes.appendChild(mb);
+      });
+      modes.dataset.done = '1';
+    }
+    Array.prototype.forEach.call(modes.children, function (mb) {
+      mb.className = mb.dataset.id === v.sceneId ? 'on' : '';
+    });
+
+    if (!first) {
+      var led = $('cityT');
+      led.classList.remove('swap');
+      void led.offsetWidth;
+      led.classList.add('swap');
+    }
+    first = false;
+
+    if (!document.getElementById('hereSel').dataset.done) {
+      var hs = $('hereSel');
+      TZ.cities.forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c.tz; o.textContent = c.cn;
+        hs.appendChild(o);
+      });
+      hs.value = v.hereTz; hs.dataset.done = '1';
+
+      hs.addEventListener('change', function () { TZ.setHere(this.value); });
+      $('wakeInput').addEventListener('change', function () { TZ.setWake(this.value); });
+      $('kCity').addEventListener('click', function () { TZ.shuffle(); });
+      $('kNow').addEventListener('click', function () { TZ.setWake(TZ.compute().hereTime); });
+      $('kCopy').addEventListener('click', function () { TZ.copy(); });
+    } else {
+      $('hereSel').value = v.hereTz;
+    }
+  });
+})();
+</script>
+</body>
+</html>

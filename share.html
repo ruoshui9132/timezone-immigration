@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分享卡 · 时区移民局</title>
+<style>
+  :root{
+    --led:#5bff9d;
+    --led-pale:#c9ffdc;
+    --dim:#3f9f68;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;font-family:"Consolas","DejaVu Sans Mono","PingFang SC",monospace}
+  .card{
+    width:540px;height:720px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 50% -12%, #07180f 0%, #040a07 45%, #000 100%);
+    color:var(--led);
+    padding:34px 40px 30px;
+    display:flex;flex-direction:column;
+  }
+  .card::after{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,.6) 0 1px, transparent 1px 3px);
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(104deg, rgba(255,255,255,.06) 0%, transparent 34%);
+  }
+
+  .top{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:11px;letter-spacing:.22em;color:#2f7a4d}
+  .top b{color:#6fd694;font-weight:400}
+
+  .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+  .time{
+    font-size:148px;line-height:.9;letter-spacing:.01em;color:var(--led);
+    text-shadow:0 0 18px rgba(91,255,157,.5),0 0 60px rgba(91,255,157,.2);
+    font-variant-numeric:tabular-nums;position:relative;
+  }
+  .time::after{
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 3px 3px, #000 1.1px, transparent 1.5px);
+    background-size:6px 6px;opacity:.5;
+  }
+  .place{margin-top:12px;font-size:13px;letter-spacing:.26em;color:var(--dim)}
+  .place .flag{color:#8ff5b8;border:1px solid rgba(91,255,157,.4);padding:1px 6px;margin-left:8px;letter-spacing:.06em}
+
+  .role{
+    font-family:"Songti SC","Noto Serif SC",serif;
+    font-size:52px;line-height:1.2;color:var(--led-pale);margin-top:10px;letter-spacing:.03em;
+    text-shadow:0 0 24px rgba(91,255,157,.28);
+  }
+  .kicker{margin-top:26px;font-size:11px;letter-spacing:.3em;color:#2f7a4d}
+  .line{margin-top:12px;font-size:17px;line-height:1.8;color:#57b374}
+  .meter{display:flex;gap:5px;margin-top:26px;max-width:300px}
+  .meter i{flex:1;height:5px;background:#0f291a}
+  .meter i.on{background:var(--led);box-shadow:0 0 10px rgba(91,255,157,.6)}
+  .level{margin-top:9px;font-size:11.5px;letter-spacing:.16em;color:#2f7a4d}
+  .level b{color:#8ff5b8;font-weight:400}
+  .verdict{
+    margin-top:26px;padding-left:14px;max-width:440px;
+    border-left:2px solid rgba(91,255,157,.4);
+    font-size:24px;line-height:1.55;color:#8fe5a4;letter-spacing:.04em;
+  }
+  .verdict b{color:var(--led);font-weight:400}
+
+  .foot{margin-top:auto;padding-top:18px;border-top:1px solid rgba(91,255,157,.14)}
+  .calc{font-size:14px;line-height:1.9;color:#7fe3a0;letter-spacing:.02em}
+  .calc b{color:var(--led);font-weight:400}
+  .tag{margin-top:10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:#2f7a4d}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <span><b>时区移民局</b> · TIMEZONE IMMIGRATION</span>
+    <span id="date">12.03</span>
+  </div>
+
+  <div class="mid">
+    <div class="time" id="cityT">08:07</div>
+    <div class="place"><span id="where">MOSCOW · UTC+3</span><span class="flag" id="flag" style="display:none">次日</span></div>
+
+    <div class="kicker"><span id="sceneTag">MORNING</span> · 今日身份</div>
+    <div class="role" id="role">战斗民族</div>
+    <div class="line" id="line">伏特加还没醒，你先醒了。</div>
+
+    <div class="meter" id="meter"></div>
+    <div class="level">离谱指数 · <b id="levelTxt">已换国籍</b></div>
+
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="foot">
+    <div class="calc">你在 <b id="hereName">上海</b> <b id="wakeT">13:07</b> 才<span id="verb">起床</span>，<br>可<span id="cityN2">莫斯科</span>这会儿才 <b id="cityT2">08:07</b>。</div>
+    <div class="tag"><span>#时区移民局</span><span>本机生成</span></div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script>
+TZ.init(function (v) {
+  var $ = function (id) { return document.getElementById(id); };
+  $('cityT').textContent = v.cityTime;
+  $('cityT2').textContent = v.cityTime;
+  $('where').textContent = v.cityEn + ' · ' + v.cityOffset;
+  $('role').textContent = v.role;
+  $('line').textContent = v.line;
+  $('hereName').textContent = v.hereName;
+  $('wakeT').textContent = v.hereTime;
+  $('levelTxt').textContent = v.levelName;
+  $('verdict').innerHTML = v.verdictHtml;
+  $('verb').textContent = v.sceneVerb;
+  $('cityN2').textContent = v.cityName;
+  $('sceneTag').textContent = ({wake:'MORNING', lunch:'NOON', off:'CLOCK OUT', dinner:'DINNER', sleep:'NIGHT'})[v.sceneId] || 'DAY';
+
+  var m = $('meter'); m.innerHTML = '';
+  for (var i = 0; i < v.levelCount; i++) {
+    var b = document.createElement('i');
+    if (i <= v.levelIndex) b.className = 'on';
+    m.appendChild(b);
+  }
+
+  var now = new Date();
+  $('date').textContent = (now.getMonth() + 1) + '.' + String(now.getDate()).padStart(2, '0');
+
+  function dk(tz) {
+    return new Intl.DateTimeFormat('en-CA', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  }
+  var a = dk(v.hereTz), b = dk(v.cityTz);
+  if (b !== a) {
+    var f = $('flag');
+    f.style.display = 'inline';
+    f.textContent = b > a ? '次日' : '前一日';
+  }
+});
+</script>
+</body>
+</html>
