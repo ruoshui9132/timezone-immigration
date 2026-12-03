@@ -11,7 +11,16 @@
     --dim:#3f9f68;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#000;font-family:"Consolas","DejaVu Sans Mono","PingFang SC",monospace}
+  body{
+    background:#000;font-family:"Consolas","DejaVu Sans Mono","PingFang SC",monospace;
+    min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:16px;
+    padding:24px 16px 28px;
+  }
+  .stage{width:540px;height:720px}
+  .shot{width:100%;height:auto;display:block}
+  .card{display:none}
+
   .card{
     width:540px;height:720px;position:relative;overflow:hidden;
     background:
@@ -71,15 +80,21 @@
   .calc{font-size:14px;line-height:1.9;color:#7fe3a0;letter-spacing:.02em}
   .calc b{color:var(--led);font-weight:400}
   .tag{margin-top:10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:#2f7a4d}
-  .back{
-    display:block;width:540px;margin:16px auto 0;text-align:center;
-    font-size:12px;letter-spacing:.12em;color:#3f9f68;text-decoration:none;
+  .bar{display:flex;align-items:center;gap:10px}
+  .bar button,.bar a{
     font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:13px;letter-spacing:.08em;padding:9px 18px;border-radius:6px;
+    cursor:pointer;text-decoration:none;transition:.15s;
   }
-  .back:hover{color:#5bff9d}
+  .bar button{background:rgba(91,255,157,.14);border:1px solid rgba(91,255,157,.45);color:#8ff5b8}
+  .bar button:hover{background:rgba(91,255,157,.24);color:#c9ffdc}
+  .bar a{background:transparent;border:1px solid rgba(91,255,157,.18);color:#3f9f68}
+  .bar a:hover{color:#8ff5b8;border-color:rgba(91,255,157,.4)}
+  .tip{font-size:11px;color:#2f5c42;letter-spacing:.1em;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 </style>
 </head>
 <body>
+<div class="stage" id="stage">
 <div class="card">
   <div class="top">
     <span><b>时区移民局</b> · TIMEZONE IMMIGRATION</span>
@@ -105,8 +120,13 @@
     <div class="tag"><span>#时区移民局</span><span>本机生成</span></div>
   </div>
 </div>
+</div>
 
-<a class="back" href="index.html">← 回到钟上</a>
+<div class="bar">
+  <button id="dl" type="button">下载图片</button>
+  <a href="index.html">← 回到钟上</a>
+</div>
+<div class="tip">点按钮存 1080×1440，也可以直接右键卡片另存</div>
 
 <script src="core.js"></script>
 <script>
@@ -117,7 +137,170 @@
   if (q.get('s')) TZ.setScene(q.get('s'));
   if (q.get('c')) TZ.setPick(q.get('c'));
 })();
+var view = null;
+
+function fitStage() {
+  var st = document.getElementById('stage');
+  var k = Math.min(1, (window.innerWidth - 36) / 540, (window.innerHeight - 150) / 720);
+  st.style.zoom = k;
+}
+fitStage();
+window.addEventListener('resize', fitStage);
+
+function collectCSS() {
+  var out = '';
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    try {
+      var rules = document.styleSheets[i].cssRules;
+      for (var j = 0; j < rules.length; j++) out += rules[j].cssText + '\n';
+    } catch (e) {}
+  }
+  return out;
+}
+
+function renderCard() {
+  var v = view || TZ.compute();
+  var S = 2, W = 540, H = 720;
+  var c = document.createElement('canvas');
+  c.width = W * S; c.height = H * S;
+  var g = c.getContext('2d');
+  g.scale(S, S);
+
+  var MONO = '"Consolas","DejaVu Sans Mono",monospace';
+  var SERIF = '"Songti SC","Noto Serif SC",SimSun,serif';
+
+  var bg = g.createRadialGradient(W / 2, -86, 0, W / 2, -86, 760);
+  bg.addColorStop(0, '#07180f'); bg.addColorStop(.45, '#040a07'); bg.addColorStop(1, '#000');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  var sheen = g.createLinearGradient(0, 0, 380, 300);
+  sheen.addColorStop(0, 'rgba(255,255,255,.055)');
+  sheen.addColorStop(.36, 'rgba(255,255,255,0)');
+  g.fillStyle = sheen; g.fillRect(0, 0, W, H);
+
+  function setFont(size, fam, sp) {
+    g.font = size + 'px ' + (fam || MONO);
+    try { g.letterSpacing = (sp || 0) + 'px'; } catch (e) {}
+  }
+  function txt(t, px, py, size, color, sp, align, fam) {
+    g.save(); setFont(size, fam, sp); g.fillStyle = color;
+    g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
+    g.fillText(t, px, py); g.restore();
+  }
+  function runs(list, px, py, size, sp) {
+    g.save(); setFont(size, MONO, sp); g.textBaseline = 'alphabetic';
+    var cx = px;
+    for (var i = 0; i < list.length; i++) {
+      g.fillStyle = list[i][1];
+      g.fillText(list[i][0], cx, py);
+      cx += g.measureText(list[i][0]).width;
+    }
+    g.restore();
+    return cx;
+  }
+  function width(t, size, sp, fam) {
+    g.save(); setFont(size, fam, sp); var w = g.measureText(t).width; g.restore();
+    return w;
+  }
+
+  var d = new Date();
+  txt('时区移民局 · TIMEZONE IMMIGRATION', 40, 47, 11, '#2f7a4d', 2.4);
+  txt((d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0'), 500, 47, 11, '#2f7a4d', 2.4, 'right');
+
+  var layer = document.createElement('canvas');
+  layer.width = W * S; layer.height = H * S;
+  var lg = layer.getContext('2d');
+  lg.scale(S, S);
+  lg.font = '148px ' + MONO;
+  try { lg.letterSpacing = '1.5px'; } catch (e) {}
+  lg.textBaseline = 'alphabetic';
+  lg.fillStyle = '#5bff9d';
+  lg.shadowColor = 'rgba(91,255,157,.55)'; lg.shadowBlur = 22;
+  lg.fillText(v.cityTime, 40, 222);
+  lg.shadowColor = 'rgba(91,255,157,.28)'; lg.shadowBlur = 60;
+  lg.fillText(v.cityTime, 40, 222);
+  lg.shadowBlur = 0;
+  lg.globalCompositeOperation = 'destination-out';
+  lg.fillStyle = '#000';
+  for (var gy = 96; gy < 254; gy += 5) {
+    for (var gx = 34; gx < 472; gx += 5) {
+      lg.beginPath(); lg.arc(gx, gy, 0.85, 0, 6.2832); lg.fill();
+    }
+  }
+  g.drawImage(layer, 0, 0, W, H);
+
+  var placeT = v.cityEn + '  ·  ' + v.cityOffset;
+  txt(placeT, 40, 258, 13, '#3f9f68', 3.2);
+  try {
+    var fmt = function (tz) {
+      return new Intl.DateTimeFormat('en-CA', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+    };
+    var fa = fmt(v.hereTz), fb = fmt(v.cityTz);
+    if (fb !== fa) txt(fb > fa ? '次日' : '前一日', 40 + width(placeT, 13, 3.2) + 14, 258, 10.5, '#8ff5b8', 0);
+  } catch (e) {}
+
+  var tagMap = {wake: 'MORNING', lunch: 'NOON', off: 'CLOCK OUT', dinner: 'DINNER', sleep: 'NIGHT'};
+  txt((tagMap[v.sceneId] || 'DAY') + '  ·  今日身份', 40, 292, 11, '#2f7a4d', 3);
+
+  g.save();
+  g.shadowColor = 'rgba(91,255,157,.28)'; g.shadowBlur = 20;
+  txt(v.role, 40, 364, 52, '#c9ffdc', 1.6, 'left', SERIF);
+  g.restore();
+
+  txt(v.line, 40, 398, 17, '#57b374', 0);
+
+  for (var i = 0; i < v.levelCount; i++) {
+    var on = i <= v.levelIndex;
+    g.save();
+    if (on) { g.shadowColor = 'rgba(91,255,157,.6)'; g.shadowBlur = 10; }
+    g.fillStyle = on ? '#5bff9d' : '#0f291a';
+    g.fillRect(40 + i * 60, 418, 55, 5);
+    g.restore();
+  }
+
+  txt(v.levelName, 40, 447, 11.5, '#8ff5b8', 1.8);
+
+  g.fillStyle = 'rgba(91,255,157,.4)'; g.fillRect(40, 468, 2, 46);
+  var head = v.verdict.replace(/。$/, '');
+  var hx = runs([[head, '#5bff9d'], ['。', '#8fe5a4']], 54, 496, 24, 1.2);
+
+  g.fillStyle = 'rgba(91,255,157,.14)'; g.fillRect(40, 552, 460, 1);
+  runs([['你在 ', '#7fe3a0'], [v.hereName, '#5bff9d'], [' ', '#7fe3a0'], [v.hereTime, '#5bff9d'],
+        [' 才' + v.sceneVerb + '，', '#7fe3a0']], 40, 578, 14, 0);
+  runs([['可', '#7fe3a0'], [v.cityName, '#7fe3a0'], ['这会儿才 ', '#7fe3a0'], [v.cityTime, '#5bff9d'],
+        ['。', '#7fe3a0']], 40, 604, 14, 0);
+  txt('#时区移民局', 40, 648, 11, '#2f7a4d', 2);
+  txt('本机生成', 500, 648, 11, '#2f7a4d', 2, 'right');
+
+  g.fillStyle = 'rgba(0,0,0,.13)';
+  for (var sy = 0; sy < H; sy += 3) g.fillRect(0, sy, W, 1);
+
+  return c;
+}
+
+function paint() {
+  var stage = document.getElementById('stage');
+  var c = renderCard();
+  c.className = 'shot';
+  stage.innerHTML = '';
+  stage.appendChild(c);
+}
+
+function downloadCard() {
+  var c = renderCard();
+  c.toBlob(function (b) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = '时区移民局-' + (view ? view.cityName : '分享卡') + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }, 'image/png');
+}
+
+document.getElementById('dl').addEventListener('click', downloadCard);
+
 TZ.init(function (v) {
+  view = v;
   var $ = function (id) { return document.getElementById(id); };
   $('cityT').textContent = v.cityTime;
   $('cityT2').textContent = v.cityTime;
@@ -151,6 +334,8 @@ TZ.init(function (v) {
     f.style.display = 'inline';
     f.textContent = b > a ? '次日' : '前一日';
   }
+
+  paint();
 });
 </script>
 </body>
