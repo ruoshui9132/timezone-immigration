@@ -193,6 +193,12 @@
     text-align:center;font-size:11px;letter-spacing:.1em;color:#4d565d;
     margin-top:18px;line-height:2;
   }
+  .shareRow{margin-top:12px;text-align:right;font-size:11px;letter-spacing:.1em}
+  .shareRow a{
+    color:#4fbf7d;text-decoration:none;
+    border-bottom:1px dashed rgba(91,255,157,.35);padding-bottom:2px;
+  }
+  .shareRow a:hover{color:var(--led)}
   #toast{
     position:fixed;left:50%;bottom:30px;transform:translateX(-50%);
     background:var(--led);color:#04140a;font-size:12.5px;padding:8px 16px;border-radius:4px;
@@ -243,6 +249,8 @@
 
   <div class="strip" id="strip"></div>
 
+  <div class="shareRow"><a id="shareLink" href="share.html">生成分享卡 →</a></div>
+
   <div class="set">
     <div class="f">
       <label id="timeLabel">起床时间</label>
@@ -254,7 +262,6 @@
     </div>
   </div>
 
-  <div class="hint">点城市直接改签 · 换场景换说法 · CITY 随机 · NOW 用此刻<br>本机计算，不上传</div>
 </div>
 <div id="toast"></div>
 
@@ -281,6 +288,8 @@
     $('levelTxt').textContent = v.levelName;
     $('targetT').textContent = 'SET ' + v.sceneTarget;
     $('timeLabel').textContent = v.sceneLabel + '时间';
+    $('shareLink').href = 'share.html?w=' + encodeURIComponent(v.hereTime) + '&s=' + v.sceneId +
+      '&h=' + encodeURIComponent(v.hereTz) + '&c=' + encodeURIComponent(v.cityTz);
     var wi = $('wakeInput');
     if (wi && document.activeElement !== wi) wi.value = v.hereTime;
 

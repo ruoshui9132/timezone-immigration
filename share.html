@@ -71,6 +71,12 @@
   .calc{font-size:14px;line-height:1.9;color:#7fe3a0;letter-spacing:.02em}
   .calc b{color:var(--led);font-weight:400}
   .tag{margin-top:10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:#2f7a4d}
+  .back{
+    display:block;width:540px;margin:16px auto 0;text-align:center;
+    font-size:12px;letter-spacing:.12em;color:#3f9f68;text-decoration:none;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .back:hover{color:#5bff9d}
 </style>
 </head>
 <body>
@@ -100,8 +106,17 @@
   </div>
 </div>
 
+<a class="back" href="index.html">← 回到钟上</a>
+
 <script src="core.js"></script>
 <script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('h')) TZ.setHere(q.get('h'));
+  if (q.get('w')) TZ.setWake(q.get('w'));
+  if (q.get('s')) TZ.setScene(q.get('s'));
+  if (q.get('c')) TZ.setPick(q.get('c'));
+})();
 TZ.init(function (v) {
   var $ = function (id) { return document.getElementById(id); };
   $('cityT').textContent = v.cityTime;
