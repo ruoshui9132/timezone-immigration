@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dawn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,38 +7,47 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:linear-gradient(168deg,#fdeff0 0%,#f9e4e6 38%,#f3e2ef 72%,#e9e3f6 100%);
+    background:#f9e4e6;
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     min-height:100vh;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:18px;
     padding:22px 16px 26px;position:relative;overflow-x:hidden;
+    transition:background .45s ease;
   }
   .blob{position:fixed;border-radius:50%;filter:blur(62px);pointer-events:none;opacity:.5;z-index:0}
-  .b1{width:320px;height:320px;background:#ffc9d4;top:-110px;left:-90px}
-  .b2{width:300px;height:300px;background:#ffdcc4;bottom:-100px;right:-80px}
+  .b1{width:320px;height:320px;top:-110px;left:-90px}
+  .b2{width:300px;height:300px;bottom:-100px;right:-80px}
 
   .stage{width:540px;height:720px;position:relative;z-index:1;
     border-radius:6px;overflow:hidden;
-    box-shadow:0 40px 70px -40px rgba(150,100,120,.55);}
+    box-shadow:0 40px 70px -40px rgba(40,20,30,.55);}
   .shot{width:100%;height:100%;display:block}
 
   .bar{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
   .bar button,.bar a{
     font-family:inherit;font-size:13px;letter-spacing:.1em;
     padding:10px 20px;border-radius:999px;cursor:pointer;text-decoration:none;
-    border:1px solid rgba(255,255,255,.85);
+    border:1px solid rgba(255,255,255,.8);
     background:rgba(255,255,255,.55);
     color:#8e5c6d;
-    box-shadow:0 16px 30px -20px rgba(160,110,130,.7);
+    box-shadow:0 16px 30px -20px rgba(60,30,45,.6);
     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
     transition:.16s;
   }
-  .bar button:hover,.bar a:hover{background:rgba(255,255,255,.82);color:#a8546a}
-  .tip{font-size:10.5px;letter-spacing:.12em;color:#b39aa4;position:relative;z-index:1}
+  .bar button:hover,.bar a:hover{background:rgba(255,255,255,.85)}
+  .tip{font-size:10.5px;letter-spacing:.12em;color:#a08b95;position:relative;z-index:1}
+
+  html[data-theme="night"] body{background:#191724}
+  html[data-theme="night"] .bar button,
+  html[data-theme="night"] .bar a{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#e8d5dd}
+  html[data-theme="night"] .tip{color:#8a7884}
+  html[data-theme="celadon"] body{background:#e5f1ed}
+  html[data-theme="celadon"] .bar button,
+  html[data-theme="celadon"] .bar a{color:#3c7263}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div>
+<div class="blob b1" id="blob1"></div><div class="blob b2" id="blob2"></div>
 
 <div class="stage" id="stage"></div>
 
@@ -58,9 +67,68 @@
   if (q.get('c')) TZ.setPick(q.get('c'));
 })();
 
+/* ---------- 主题 ---------- */
+var PALETTES = {
+  dawn: {
+    bg: ['#fdeff0', '#f9e4e6', '#f3e2ef', '#e9e3f6'],
+    blob1: '255,190,205', blob2: '255,220,196', blob3: '220,207,248',
+    card: ['rgba(255,255,255,.62)', 'rgba(255,240,243,.42)', 'rgba(250,238,247,.48)'],
+    cardLine: 'rgba(255,255,255,.9)',
+    head: '#a98d97', headB: '#7d5566',
+    ink: '#432b36', ink2: '#8d717d', ink3: '#b39aa4',
+    rose: '#c9748a', roseDeep: '#a8546a', meterOff: 'rgba(170,130,140,.22)',
+    pillBg: 'rgba(255,253,252,.95)', pillLine: 'rgba(255,255,255,.9)',
+    pillInk: '#57323f', pillSub: '#a3747f', pillB: '#8e4f63',
+    bright: 1, pageBg: '#f9e4e6', pageBlob: 'rgba(255,201,212,.55)'
+  },
+  celadon: {
+    bg: ['#f2f8f5', '#e5f1ed', '#dfecea', '#eaf1f4'],
+    blob1: '191,227,214', blob2: '217,234,223', blob3: '207,225,238',
+    card: ['rgba(255,255,255,.7)', 'rgba(236,247,243,.46)', 'rgba(240,247,250,.5)'],
+    cardLine: 'rgba(255,255,255,.95)',
+    head: '#8fa5a0', headB: '#4b6b63',
+    ink: '#2c403a', ink2: '#6f8681', ink3: '#9db2ac',
+    rose: '#4f8f7f', roseDeep: '#336A5C', meterOff: 'rgba(120,160,150,.24)',
+    pillBg: 'rgba(252,255,253,.96)', pillLine: 'rgba(255,255,255,.95)',
+    pillInk: '#2c403a', pillSub: '#6f8681', pillB: '#336A5C',
+    bright: 1.02, pageBg: '#e5f1ed', pageBlob: 'rgba(191,227,214,.55)'
+  },
+  night: {
+    bg: ['#1a1826', '#221d2e', '#2a2233', '#171522'],
+    blob1: '90,58,94', blob2: '74,58,95', blob3: '58,74,107',
+    card: ['rgba(255,255,255,.19)', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.12)'],
+    cardLine: 'rgba(255,255,255,.2)',
+    head: '#9d8b98', headB: '#e6cfd9',
+    ink: '#f3e9ee', ink2: '#bda9b6', ink3: '#8a7884',
+    rose: '#dd93ab', roseDeep: '#eab8c7', meterOff: 'rgba(255,255,255,.16)',
+    pillBg: 'rgba(32,27,38,.92)', pillLine: 'rgba(255,255,255,.22)',
+    pillInk: '#f7ecf1', pillSub: '#bda9b6', pillB: '#eab8c7',
+    bright: .88, pageBg: '#191724', pageBlob: 'rgba(90,58,94,.5)'
+  }
+};
+
+var themeId = 'dawn';
+try { themeId = new URLSearchParams(location.search).get('theme') || localStorage.getItem('tz-theme') || 'dawn'; } catch (e) {}
+if (!PALETTES[themeId]) themeId = 'dawn';
+document.documentElement.setAttribute('data-theme', themeId);
+var P = PALETTES[themeId];
+document.body.style.background = P.pageBg;
+document.getElementById('blob1').style.background = P.pageBlob;
+document.getElementById('blob2').style.background = 'rgba(' + P.blob2 + ',.5)';
+
+/* ---------- 图片 ---------- */
 var view = null;
-var photo = null;
-var PHOTO_SRC = 'assets/moscow-dawn.jpg';
+var photoCache = {};
+
+function loadPhoto(url) {
+  return new Promise(function (res) {
+    if (photoCache[url]) return res(photoCache[url]);
+    var im = new Image();
+    im.onload = function () { photoCache[url] = im; res(im); };
+    im.onerror = function () { res(null); };
+    im.src = url;
+  });
+}
 
 function fitStage() {
   var st = document.getElementById('stage');
@@ -69,25 +137,6 @@ function fitStage() {
 }
 fitStage();
 window.addEventListener('resize', fitStage);
-
-function loadPhoto() {
-  return new Promise(function (res) {
-    if (photo) return res(photo);
-    var im = new Image();
-    im.onload = function () { photo = im; res(im); };
-    im.onerror = function () { res(null); };
-    im.src = PHOTO_SRC;
-  });
-}
-
-function tintOf(tz) {
-  var h = 0, i;
-  for (i = 0; i < tz.length; i++) h = (h * 31 + tz.charCodeAt(i)) % 997;
-  var deg = (h % 44) - 22;
-  var sat = 0.9 + (h % 7) / 50;
-  var bri = 0.95 + (h % 5) / 60;
-  return 'hue-rotate(' + deg + 'deg) saturate(' + sat + ') brightness(' + bri + ') contrast(.98)';
-}
 
 function rr(g, x, y, w, h, r) {
   g.beginPath();
@@ -102,7 +151,7 @@ function rr(g, x, y, w, h, r) {
 async function renderCard() {
   var v = view || TZ.compute();
   var S = 2, W = 540, H = 720;
-  var img = await loadPhoto();
+  var img = await loadPhoto(v.photo || 'assets/photos/moscow.jpg');
 
   var c = document.createElement('canvas');
   c.width = W * S; c.height = H * S;
@@ -112,21 +161,20 @@ async function renderCard() {
   var SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif';
   var SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
 
-  /* 背景：同款粉色晨雾 */
   var bg = g.createLinearGradient(0, 0, W * .5, H);
-  bg.addColorStop(0, '#fdeff0'); bg.addColorStop(.36, '#f9e4e6');
-  bg.addColorStop(.72, '#f3e2ef'); bg.addColorStop(1, '#e9e3f6');
+  bg.addColorStop(0, P.bg[0]); bg.addColorStop(.36, P.bg[1]);
+  bg.addColorStop(.72, P.bg[2]); bg.addColorStop(1, P.bg[3]);
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-  function glow(cx, cy, r, col, a) {
+  function glow(cx, cy, r, rgb, a) {
     var rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
-    rg.addColorStop(0, col.replace('ALPHA', a));
-    rg.addColorStop(1, col.replace('ALPHA', 0));
+    rg.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+    rg.addColorStop(1, 'rgba(' + rgb + ',0)');
     g.fillStyle = rg; g.fillRect(cx - r, cy - r, r * 2, r * 2);
   }
-  glow(90, -40, 260, 'rgba(255,190,205,ALPHA)', .55);
-  glow(490, 760, 240, 'rgba(255,220,196,ALPHA)', .5);
-  glow(540, 250, 220, 'rgba(220,207,248,ALPHA)', .35);
+  glow(90, -40, 260, P.blob1, .5);
+  glow(490, 760, 240, P.blob2, .45);
+  glow(540, 250, 220, P.blob3, .3);
 
   function setFont(size, fam, sp) {
     g.font = size + 'px ' + fam;
@@ -145,34 +193,30 @@ async function renderCard() {
   var d = new Date();
   var dateStr = (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
 
-  /* 顶部 */
-  txt(v.hereName + '  ' + v.hereTime, 40, 40, 12, '#a98d97', 2);
-  txt('对表 ' + v.sceneTarget, 500, 40, 12, '#a98d97', 2, 'right');
+  txt(v.hereName + '  ' + v.hereTime, 40, 40, 12, P.head, 2);
+  txt('对表 ' + v.sceneTarget, 500, 40, 12, P.head, 2, 'right');
 
-  /* 玻璃卡 */
   var CX = 40, CY = 58, CW = 460, CH = 548;
   g.save();
-  g.shadowColor = 'rgba(160,110,130,.45)'; g.shadowBlur = 46; g.shadowOffsetY = 20;
+  g.shadowColor = 'rgba(20,10,20,.4)'; g.shadowBlur = 46; g.shadowOffsetY = 20;
   rr(g, CX, CY, CW, CH, 32);
   var cardBg = g.createLinearGradient(CX, CY, CX + CW, CY + CH);
-  cardBg.addColorStop(0, 'rgba(255,255,255,.56)');
-  cardBg.addColorStop(.5, 'rgba(255,240,243,.40)');
-  cardBg.addColorStop(1, 'rgba(250,238,247,.46)');
-  g.fillStyle = cardBg;
-  g.fill();
+  cardBg.addColorStop(0, P.card[0]);
+  cardBg.addColorStop(.5, P.card[1]);
+  cardBg.addColorStop(1, P.card[2]);
+  g.fillStyle = cardBg; g.fill();
   g.restore();
 
   g.save();
   rr(g, CX, CY, CW, CH, 32);
-  g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 1.5; g.stroke();
+  g.strokeStyle = P.cardLine; g.lineWidth = 1.5; g.stroke();
   g.restore();
 
-  /* 照片 */
   var PX = CX + 9, PY = CY + 9, PW = CW - 18, PH = Math.round(PW * 0.75);
   g.save();
   rr(g, PX, PY, PW, PH, 25); g.clip();
   if (img) {
-    g.filter = tintOf(v.cityTz);
+    g.filter = 'brightness(' + P.bright + ') saturate(.95) contrast(.98)';
     var ir = img.width / img.height, tr = PW / PH, sw, sh, sx, sy;
     if (ir > tr) { sh = img.height; sw = sh * tr; sx = (img.width - sw) / 2; sy = 0; }
     else { sw = img.width; sh = sw / tr; sx = 0; sy = (img.height - sh) / 2; }
@@ -183,13 +227,11 @@ async function renderCard() {
     pg.addColorStop(0, '#f6d9d6'); pg.addColorStop(1, '#d9c6d0');
     g.fillStyle = pg; g.fillRect(PX, PY, PW, PH);
   }
-  /* 内侧压暗，边缘更贴玻璃 */
   var vin = g.createLinearGradient(PX, PY + PH * .55, PX, PY + PH);
-  vin.addColorStop(0, 'rgba(60,30,30,0)'); vin.addColorStop(1, 'rgba(60,30,30,.22)');
+  vin.addColorStop(0, 'rgba(40,20,25,0)'); vin.addColorStop(1, 'rgba(40,20,25,.22)');
   g.fillStyle = vin; g.fillRect(PX, PY, PW, PH);
   g.restore();
 
-  /* 邮戳 */
   var mx = PX + PW - 58, my = PY + 56;
   g.save();
   g.translate(mx, my); g.rotate(-10 * Math.PI / 180);
@@ -202,21 +244,23 @@ async function renderCard() {
   txt('ARRIVED', 0, 21, 8, 'rgba(255,255,255,.9)', 1.6, 'center');
   g.restore();
 
-  /* 时间片 */
   var pillX = PX + 13, pillY = PY + PH - 70, pillH = 56;
   var timeTxt = v.cityTime, cityTxt = v.cityName, utcTxt = v.cityOffset;
   var tw = widthOf(timeTxt, 30, .5), cw2 = Math.max(widthOf(cityTxt, 15, 1.4), widthOf(utcTxt, 12, 1.2));
   var pillW = 18 + tw + 14 + cw2 + 18;
   g.save();
-  g.shadowColor = 'rgba(70,40,45,.42)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  g.shadowColor = 'rgba(40,20,25,.4)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
   rr(g, pillX, pillY, pillW, pillH, 17);
-  g.fillStyle = 'rgba(255,253,252,.94)'; g.fill();
+  g.fillStyle = P.pillBg; g.fill();
   g.restore();
-  txt(timeTxt, pillX + 16, pillY + 37, 30, '#57323f', .5);
-  txt(cityTxt, pillX + 16 + tw + 14, pillY + 27, 15, '#8e4f63', 1.4);
-  txt(utcTxt, pillX + 16 + tw + 14, pillY + 44, 12, '#a3747f', 1.2);
+  g.save();
+  rr(g, pillX, pillY, pillW, pillH, 17);
+  g.strokeStyle = P.pillLine; g.lineWidth = 1; g.stroke();
+  g.restore();
+  txt(timeTxt, pillX + 16, pillY + 37, 30, P.pillInk, .5);
+  txt(cityTxt, pillX + 16 + tw + 14, pillY + 27, 15, P.pillB, 1.4);
+  txt(utcTxt, pillX + 16 + tw + 14, pillY + 44, 12, P.pillSub, 1.2);
 
-  /* 次日标记 */
   try {
     var fmt = function (tz) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -226,41 +270,40 @@ async function renderCard() {
       var tagT = fb > fa ? '次日' : '前一日';
       var tW = widthOf(tagT, 12, 1.6) + 20;
       rr(g, PX + 13, PY + 13, tW, 26, 9);
-      g.fillStyle = 'rgba(70,40,50,.34)'; g.fill();
+      g.fillStyle = 'rgba(40,25,30,.34)'; g.fill();
       g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1; g.stroke();
       txt(tagT, PX + 23, PY + 31, 12, '#ffffff', 1.6);
     }
   } catch (e) {}
 
-  /* 文字区 */
   var IX = CX + 22, IY = PY + PH + 44;
-  txt(v.verdict, IX - 4, IY, 42, '#432b36', 1.4, 'left', SERIF);
+  txt(v.verdict, IX - 4, IY, 42, P.ink, 1.4, 'left', SERIF);
 
   IY += 34;
-  g.fillStyle = '#d9b3bd';
+  g.fillStyle = P.rose; g.globalAlpha = .45;
   g.fillRect(IX - 4, IY - 5, 18, 1.2);
-  txt(v.role, IX + 22, IY, 16, '#a8546a', 2);
+  g.globalAlpha = 1;
+  txt(v.role, IX + 22, IY, 16, P.roseDeep, 2);
 
   IY += 36;
-  txt(v.line, IX - 4, IY, 17.5, '#8d717d', .6);
+  txt(v.line, IX - 4, IY, 17.5, P.ink2, .6);
 
   IY += 34;
   for (var i = 0; i < v.levelCount; i++) {
     var on = i <= v.levelIndex;
     var bw = (CW - 44 - (v.levelCount - 1) * 6) / v.levelCount;
     g.save();
-    if (on) { g.shadowColor = 'rgba(201,116,138,.5)'; g.shadowBlur = 8; }
-    g.fillStyle = on ? '#c9748a' : 'rgba(170,130,140,.22)';
+    if (on) { g.shadowColor = P.rose; g.shadowBlur = 8; }
+    g.fillStyle = on ? P.rose : P.meterOff;
     rr(g, IX - 4 + i * (bw + 6), IY, bw, 4.5, 2.2); g.fill();
     g.restore();
   }
 
   IY += 26;
-  txt(v.levelName, IX - 4, IY, 13, '#a8546a', 2.4);
+  txt(v.levelName, IX - 4, IY, 13, P.roseDeep, 2.4);
 
-  /* 底部 */
-  txt('时区移民局  ·  TIMEZONE IMMIGRATION', 40, 700, 11, '#a98d97', 2.2);
-  txt(dateStr, 500, 700, 11, '#a98d97', 2.2, 'right');
+  txt('时区移民局  ·  TIMEZONE IMMIGRATION', 40, 700, 11, P.head, 2.2);
+  txt(dateStr, 500, 700, 11, P.head, 2.2, 'right');
 
   return c;
 }

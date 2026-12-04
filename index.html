@@ -1,33 +1,109 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dawn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>时区移民局</title>
 <meta name="description" content="把起床、午饭、下班、晚饭、睡觉的时刻拿去对表，看看地球上哪个城市此刻正好和你同步。">
 <style>
+  /* ---------- 主题：晨雾（默认） ---------- */
   :root{
     --ink:#432b36;
     --ink-2:#8d717d;
     --ink-3:#b39aa4;
     --rose:#c9748a;
     --rose-deep:#a8546a;
-    --line:rgba(180,140,150,.22);
+    --page:linear-gradient(168deg,#fdeff0 0%,#f9e4e6 34%,#f3e2ef 68%,#e9e3f6 100%);
+    --b1:#ffc9d4; --b2:#ffdcc4; --b3:#dccff8;
+    --blob-op:.55;
+    --glass:linear-gradient(155deg,rgba(255,255,255,.58) 0%,rgba(255,240,243,.42) 48%,rgba(250,238,247,.5) 100%);
+    --glass-line:rgba(255,255,255,.85);
+    --glass-sheen:linear-gradient(122deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.28) 100%);
+    --glass-shadow:rgba(160,110,130,.5);
+    --head:#a98d97; --head-b:#7d5566;
+    --chip:rgba(255,255,255,.46); --chip-line:rgba(255,255,255,.8);
+    --chip-text:#8e5c6d; --chip-on:#ffffff; --chip-on-text:#a8546a;
+    --preset:rgba(255,255,255,.4); --preset-line:rgba(255,255,255,.72); --preset-on:#ffffff;
+    --field:rgba(255,255,255,.5); --field-line:rgba(255,255,255,.75); --field-ink:#5a3644;
+    --meter:rgba(170,130,140,.2);
+    --pill-bg:rgba(255,253,252,.93); --pill-line:rgba(255,255,255,.9);
+    --pill-ink:#57323f; --pill-sub:#a3747f; --pill-b:#8e4f63;
+    --modes:rgba(255,255,255,.46); --modes-on:#ffffff; --modes-text:#9a7b88;
+    --toast-bg:#a8546a; --toast-ink:#fff2f5;
+    --df-bg:rgba(70,40,50,.34);
+    --photo-filter:saturate(.95) contrast(.98);
   }
+  /* ---------- 主题：青瓷 ---------- */
+  html[data-theme="celadon"]{
+    --ink:#2c403a;
+    --ink-2:#6f8681;
+    --ink-3:#9db2ac;
+    --rose:#4f8f7f;
+    --rose-deep:#336A5C;
+    --page:linear-gradient(168deg,#f2f8f5 0%,#e5f1ed 34%,#dfecea 68%,#eaf1f4 100%);
+    --b1:#bfe3d6; --b2:#d9eadf; --b3:#cfe1ee;
+    --blob-op:.5;
+    --glass:linear-gradient(155deg,rgba(255,255,255,.66) 0%,rgba(236,247,243,.46) 48%,rgba(240,247,250,.5) 100%);
+    --glass-line:rgba(255,255,255,.92);
+    --glass-sheen:linear-gradient(122deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 74%,rgba(255,255,255,.3) 100%);
+    --glass-shadow:rgba(80,125,115,.42);
+    --head:#8fa5a0; --head-b:#4b6b63;
+    --chip:rgba(255,255,255,.5); --chip-line:rgba(255,255,255,.82);
+    --chip-text:#4d7367; --chip-on:#ffffff; --chip-on-text:#336A5C;
+    --preset:rgba(255,255,255,.44); --preset-line:rgba(255,255,255,.74); --preset-on:#ffffff;
+    --field:rgba(255,255,255,.56); --field-line:rgba(255,255,255,.8); --field-ink:#33504a;
+    --meter:rgba(120,160,150,.22);
+    --pill-bg:rgba(251,255,253,.94); --pill-line:rgba(255,255,255,.92);
+    --pill-ink:#2c403a; --pill-sub:#6f8681; --pill-b:#336A5C;
+    --modes:rgba(255,255,255,.5); --modes-on:#ffffff; --modes-text:#5d8479;
+    --toast-bg:#3c7263; --toast-ink:#f0faf6;
+    --df-bg:rgba(35,60,55,.34);
+    --photo-filter:saturate(.9) contrast(.97) brightness(1.02);
+  }
+  /* ---------- 主题：深夜 ---------- */
+  html[data-theme="night"]{ color-scheme:dark; }
+  html[data-theme="night"]{
+    --ink:#f3e9ee;
+    --ink-2:#bda9b6;
+    --ink-3:#8a7884;
+    --rose:#dd93ab;
+    --rose-deep:#eab8c7;
+    --page:linear-gradient(168deg,#1a1826 0%,#221d2e 38%,#2a2233 70%,#171522 100%);
+    --b1:#5a3a5e; --b2:#4a3a5f; --b3:#3a4a6b;
+    --blob-op:.45;
+    --glass:linear-gradient(155deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.05) 48%,rgba(255,255,255,.09) 100%);
+    --glass-line:rgba(255,255,255,.18);
+    --glass-sheen:linear-gradient(122deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 74%,rgba(255,255,255,.08) 100%);
+    --glass-shadow:rgba(0,0,0,.55);
+    --head:#9d8b98; --head-b:#e6cfd9;
+    --chip:rgba(255,255,255,.08); --chip-line:rgba(255,255,255,.16);
+    --chip-text:#e2c4cf; --chip-on:rgba(255,255,255,.18); --chip-on-text:#ffffff;
+    --preset:rgba(255,255,255,.07); --preset-line:rgba(255,255,255,.14); --preset-on:rgba(255,255,255,.16);
+    --field:rgba(255,255,255,.08); --field-line:rgba(255,255,255,.18); --field-ink:#f0e6ec;
+    --meter:rgba(255,255,255,.16);
+    --pill-bg:rgba(32,27,38,.9); --pill-line:rgba(255,255,255,.2);
+    --pill-ink:#f7ecf1; --pill-sub:#bda9b6; --pill-b:#eab8c7;
+    --modes:rgba(255,255,255,.08); --modes-on:rgba(255,255,255,.2); --modes-text:#b7a2af;
+    --toast-bg:#dd93ab; --toast-ink:#231a26;
+    --df-bg:rgba(0,0,0,.4);
+    --photo-filter:saturate(.9) contrast(1) brightness(.88);
+  }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     min-height:100vh;
-    background:linear-gradient(168deg,#fdeff0 0%,#f9e4e6 34%,#f3e2ef 68%,#e9e3f6 100%);
+    background:var(--page);
     color:var(--ink);
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     padding:26px 16px 40px;
     position:relative;overflow-x:hidden;
+    transition:background .45s ease,color .35s ease;
   }
-  .blob{position:fixed;border-radius:50%;filter:blur(62px);pointer-events:none;opacity:.55;z-index:0}
-  .b1{width:340px;height:340px;background:#ffc9d4;top:-110px;left:-90px}
-  .b2{width:300px;height:300px;background:#ffdcc4;bottom:-100px;right:-80px}
-  .b3{width:260px;height:260px;background:#dccff8;top:44%;right:-110px;opacity:.42}
+  .blob{position:fixed;border-radius:50%;filter:blur(62px);pointer-events:none;opacity:var(--blob-op);z-index:0;transition:background .45s ease}
+  .b1{width:340px;height:340px;background:var(--b1);top:-110px;left:-90px}
+  .b2{width:300px;height:300px;background:var(--b2);bottom:-100px;right:-80px}
+  .b3{width:260px;height:260px;background:var(--b3);top:44%;right:-110px;opacity:.42}
 
   .wrap{max-width:392px;margin:0 auto;position:relative;z-index:1}
 
@@ -35,47 +111,48 @@
   .head{
     display:flex;justify-content:space-between;align-items:center;
     padding:0 6px;margin-bottom:14px;
-    font-size:11px;letter-spacing:.14em;color:#a98d97;
+    font-size:11px;letter-spacing:.14em;color:var(--head);
   }
-  .head b{color:#7d5566;font-weight:400;font-variant-numeric:tabular-nums}
+  .head b{color:var(--head-b);font-weight:400;font-variant-numeric:tabular-nums}
 
   /* ---------- 玻璃卡 ---------- */
   .glass{
     position:relative;
     padding:9px;border-radius:32px;
-    background:linear-gradient(155deg,rgba(255,255,255,.58) 0%,rgba(255,240,243,.42) 48%,rgba(250,238,247,.5) 100%);
-    border:1px solid rgba(255,255,255,.85);
+    background:var(--glass);
+    border:1px solid var(--glass-line);
     box-shadow:
-      0 30px 60px -28px rgba(160,110,130,.5),
-      0 1px 0 rgba(255,255,255,.9) inset,
-      0 -1px 0 rgba(255,255,255,.45) inset;
+      0 30px 60px -28px var(--glass-shadow),
+      0 1px 0 rgba(255,255,255,.5) inset,
+      0 -1px 0 rgba(255,255,255,.2) inset;
     backdrop-filter:blur(28px) saturate(160%);
     -webkit-backdrop-filter:blur(28px) saturate(160%);
+    transition:background .45s ease,border-color .45s ease;
   }
   .glass::before{
     content:'';position:absolute;inset:0;border-radius:32px;pointer-events:none;
-    background:linear-gradient(122deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,rgba(255,255,255,.28) 100%);
-    opacity:.72;
+    background:var(--glass-sheen);opacity:.72;
   }
 
-  .photo{position:relative;border-radius:25px;overflow:hidden;background:#e8dcd8}
+  .photo{position:relative;border-radius:25px;overflow:hidden;background:rgba(0,0,0,.06)}
   .photo img{
     display:block;width:100%;aspect-ratio:4/3;object-fit:cover;
-    filter:saturate(.95) contrast(.98);
-    transition:filter .5s ease;
+    filter:var(--photo-filter);
+    opacity:1;transition:opacity .3s ease,filter .45s ease;
   }
+  .photo img.loading{opacity:.15}
   .photo::after{
     content:'';position:absolute;inset:0;pointer-events:none;
-    box-shadow:inset 0 0 44px rgba(80,45,40,.16), inset 0 1px 0 rgba(255,255,255,.5);
+    box-shadow:inset 0 0 44px rgba(60,35,35,.18), inset 0 1px 0 rgba(255,255,255,.4);
   }
 
   .mark{
     position:absolute;right:14px;top:14px;
     width:64px;height:64px;border-radius:50%;
     border:1px solid rgba(255,255,255,.6);
-    background:rgba(255,255,255,.08);
+    background:rgba(255,255,255,.1);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-    color:rgba(255,255,255,.92);
+    color:rgba(255,255,255,.94);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     font-size:8px;letter-spacing:.14em;text-align:center;
     transform:rotate(-10deg);
@@ -87,26 +164,24 @@
     position:absolute;left:12px;bottom:12px;
     display:flex;align-items:center;gap:10px;
     padding:9px 15px 9px 13px;border-radius:16px;
-    background:rgba(255,253,252,.93);
-    border:1px solid rgba(255,255,255,.9);
-    box-shadow:0 10px 24px -12px rgba(70,40,45,.5);
+    background:var(--pill-bg);
+    border:1px solid var(--pill-line);
+    box-shadow:0 10px 24px -12px rgba(40,20,25,.55);
     backdrop-filter:blur(16px) saturate(150%);
     -webkit-backdrop-filter:blur(16px) saturate(150%);
-    color:#57323f;
+    color:var(--pill-ink);
+    transition:background .45s ease,color .35s ease;
   }
-  .pill .t{
-    font-size:21px;font-weight:300;letter-spacing:.01em;line-height:1;
-    font-variant-numeric:tabular-nums;
-  }
-  .pill .c{font-size:8.5px;letter-spacing:.16em;color:#a3747f;line-height:1.55}
-  .pill .c b{display:block;font-size:11px;font-weight:400;letter-spacing:.1em;color:#8e4f63}
+  .pill .t{font-size:21px;font-weight:300;letter-spacing:.01em;line-height:1;font-variant-numeric:tabular-nums}
+  .pill .c{font-size:8.5px;letter-spacing:.16em;color:var(--pill-sub);line-height:1.55}
+  .pill .c b{display:block;font-size:11px;font-weight:400;letter-spacing:.1em;color:var(--pill-b)}
 
   .df{
     position:absolute;left:14px;top:14px;
     padding:3px 8px;border-radius:8px;
     font-size:9.5px;letter-spacing:.14em;color:#fff;
-    background:rgba(70,40,50,.34);
-    border:1px solid rgba(255,255,255,.36);
+    background:var(--df-bg);
+    border:1px solid rgba(255,255,255,.34);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     opacity:0;transition:opacity .2s;
   }
@@ -117,53 +192,54 @@
   .verdict{
     font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
     font-size:30px;line-height:1.28;letter-spacing:.02em;color:var(--ink);
+    transition:color .35s ease;
   }
   .verdict.swap{animation:swap .34s steps(2,end) 1}
   @keyframes swap{0%{opacity:.2}60%{opacity:1}100%{opacity:1}}
 
   .sub{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;letter-spacing:.14em;color:var(--rose-deep)}
-  .sub i{display:block;width:14px;height:1px;background:#d9b3bd;font-style:normal;flex:none}
+  .sub i{display:block;width:14px;height:1px;background:var(--rose);opacity:.4;font-style:normal;flex:none}
 
   .line{margin:11px 0 0;font-size:13px;line-height:1.95;color:var(--ink-2)}
 
   .meter{display:flex;gap:5px;margin-top:15px}
-  .meter i{flex:1;height:3.5px;border-radius:2px;background:rgba(170,130,140,.2);transition:.3s}
-  .meter i.on{background:var(--rose);box-shadow:0 0 8px rgba(201,116,138,.45)}
+  .meter i{flex:1;height:3.5px;border-radius:2px;background:var(--meter);transition:.3s}
+  .meter i.on{background:var(--rose);box-shadow:0 0 8px var(--rose)}
   .level{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-size:10.5px;letter-spacing:.14em;color:var(--ink-3)}
   .level b{color:var(--rose-deep);font-weight:400;letter-spacing:.1em}
 
-  /* ---------- 三个键 ---------- */
+  /* ---------- 四个键 ---------- */
   .keys{display:flex;gap:8px;margin-top:14px}
   .keys button{
     flex:1;padding:11px 0;border-radius:14px;cursor:pointer;
-    border:1px solid rgba(255,255,255,.8);
-    background:rgba(255,255,255,.46);
+    border:1px solid var(--chip-line);
+    background:var(--chip);
     backdrop-filter:blur(18px) saturate(150%);
     -webkit-backdrop-filter:blur(18px) saturate(150%);
-    box-shadow:0 14px 26px -18px rgba(160,110,130,.6);
-    color:#8e5c6d;font-family:inherit;font-size:12px;letter-spacing:.12em;
+    box-shadow:0 14px 26px -18px var(--glass-shadow);
+    color:var(--chip-text);font-family:inherit;font-size:12px;letter-spacing:.1em;
     transition:.16s;
   }
-  .keys button:hover{background:rgba(255,255,255,.72);color:var(--rose-deep)}
+  .keys button:hover{color:var(--chip-on-text);background:var(--chip-on)}
   .keys button:active{transform:translateY(1px)}
 
   /* ---------- 时刻胶囊 ---------- */
   .modes{
     display:flex;gap:2px;padding:6px;margin-top:10px;
     border-radius:999px;
-    background:rgba(255,255,255,.46);
-    border:1px solid rgba(255,255,255,.8);
-    box-shadow:0 18px 34px -20px rgba(160,110,130,.55);
+    background:var(--modes);
+    border:1px solid var(--chip-line);
+    box-shadow:0 18px 34px -20px var(--glass-shadow);
     backdrop-filter:blur(22px) saturate(150%);
     -webkit-backdrop-filter:blur(22px) saturate(150%);
   }
   .modes button{
     flex:1;border:0;background:transparent;cursor:pointer;
     font-family:inherit;font-size:12px;letter-spacing:.05em;
-    color:#9a7b88;padding:8px 0;border-radius:999px;transition:.18s;
+    color:var(--modes-text);padding:8px 0;border-radius:999px;transition:.18s;
   }
-  .modes button:hover{color:var(--rose-deep)}
-  .modes button.on{background:#fff;color:var(--rose-deep);box-shadow:0 6px 14px -8px rgba(180,110,130,.6)}
+  .modes button:hover{color:var(--chip-on-text)}
+  .modes button.on{background:var(--modes-on);color:var(--chip-on-text);box-shadow:0 6px 14px -8px var(--glass-shadow)}
 
   /* ---------- 城市候选 ---------- */
   .strip{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
@@ -171,48 +247,51 @@
   .preset{
     flex:0 0 auto;min-width:70px;padding:8px 11px 9px;cursor:pointer;text-align:left;
     border-radius:14px;
-    background:rgba(255,255,255,.4);
-    border:1px solid rgba(255,255,255,.72);
+    background:var(--preset);
+    border:1px solid var(--preset-line);
     backdrop-filter:blur(16px) saturate(150%);
     -webkit-backdrop-filter:blur(16px) saturate(150%);
-    color:#8e5c6d;font-family:inherit;transition:.15s;
+    color:var(--chip-text);font-family:inherit;transition:.15s;
   }
-  .preset .p-t{font-size:14px;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:#6b4354}
-  .preset .p-n{font-size:10.5px;margin-top:3px;color:#a88d97;white-space:nowrap}
-  .preset:hover{background:rgba(255,255,255,.62)}
-  .preset.on{background:#fff;border-color:#e6b7c3;box-shadow:0 10px 20px -14px rgba(180,110,130,.8)}
-  .preset.on .p-t{color:var(--rose-deep)}
+  .preset .p-t{font-size:14px;letter-spacing:.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .preset .p-n{font-size:10.5px;margin-top:3px;color:var(--ink-3);white-space:nowrap}
+  .preset:hover{background:var(--chip-on)}
+  .preset.on{background:var(--preset-on);border-color:var(--rose);box-shadow:0 10px 20px -14px var(--glass-shadow)}
+  .preset.on .p-t{color:var(--chip-on-text)}
 
   /* ---------- 分享 ---------- */
   .shareRow{margin-top:6px;text-align:right;padding-right:4px;font-size:11.5px;letter-spacing:.08em}
-  .shareRow a{color:#9a6478;text-decoration:none;border-bottom:1px dashed rgba(201,116,138,.45);padding-bottom:2px}
-  .shareRow a:hover{color:var(--rose-deep)}
+  .shareRow a{color:var(--chip-text);text-decoration:none;border-bottom:1px dashed var(--rose);padding-bottom:2px}
+  .shareRow a:hover{color:var(--chip-on-text)}
 
   /* ---------- 设置 ---------- */
   .set{display:flex;gap:10px;margin-top:18px}
   .f{flex:1;min-width:0;display:block}
-  .f > span{display:block;font-size:10px;letter-spacing:.16em;color:#ad8f9a;margin:0 0 7px 3px}
+  .f > span{display:block;font-size:10px;letter-spacing:.16em;color:var(--ink-3);margin:0 0 7px 3px}
   .f input,.f select{
     width:100%;padding:10px 12px;border-radius:13px;
-    background:rgba(255,255,255,.5);
-    border:1px solid rgba(255,255,255,.75);
-    box-shadow:0 12px 24px -20px rgba(160,110,130,.7);
-    color:#6b4354;font-family:inherit;font-size:13px;
+    background:var(--field);
+    border:1px solid var(--field-line);
+    box-shadow:0 12px 24px -20px var(--glass-shadow);
+    color:var(--field-ink);font-family:inherit;font-size:13px;
     appearance:none;-webkit-appearance:none;
   }
-  .f input:focus,.f select:focus{outline:none;border-color:rgba(201,116,138,.6);background:rgba(255,255,255,.72)}
-  .f input::-webkit-calendar-picker-indicator{opacity:.45}
+  .f input:focus,.f select:focus{outline:none;border-color:var(--rose);background:var(--chip-on)}
+  .f input::-webkit-calendar-picker-indicator{opacity:.5}
   .f select{
-    background-image:linear-gradient(45deg,transparent 50%,#b08a97 50%),linear-gradient(135deg,#b08a97 50%,transparent 50%);
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
     background-position:calc(100% - 16px) 18px,calc(100% - 12px) 18px;
     background-size:4px 4px,4px 4px;background-repeat:no-repeat;
   }
+  .f option{background:#fff;color:#333}
+  html[data-theme="night"] .f option{background:#262130;color:#f0e6ec}
 
   #toast{
     position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(8px);
-    background:#a8546a;color:#fff2f5;font-size:12.5px;letter-spacing:.06em;
+    background:var(--toast-bg);color:var(--toast-ink);
+    font-size:12.5px;letter-spacing:.06em;
     padding:9px 18px;border-radius:999px;
-    box-shadow:0 16px 30px -14px rgba(120,60,80,.7);
+    box-shadow:0 16px 30px -14px rgba(60,30,40,.6);
     opacity:0;pointer-events:none;transition:.22s;z-index:20;
   }
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -230,7 +309,7 @@
 
   <div class="glass">
     <div class="photo">
-      <img id="photo" src="assets/moscow-dawn.jpg" alt="清晨的城市">
+      <img id="photo" src="assets/photos/moscow.jpg" alt="清晨的城市">
       <div class="df" id="dayFlag">次日</div>
       <div class="mark"><b id="mkCity">MOSCOW</b><span id="mkDate">12·04</span><span>ARRIVED</span></div>
       <div class="pill">
@@ -252,6 +331,7 @@
     <button id="kCity" type="button">换一个</button>
     <button id="kNow" type="button">此刻</button>
     <button id="kCopy" type="button">复制</button>
+    <button id="kTheme" type="button">主题</button>
   </div>
 
   <div class="modes" id="modes"></div>
@@ -280,20 +360,61 @@
   var $ = function (id) { return document.getElementById(id); };
   var first = true;
 
+  /* ---------- 主题 ---------- */
+  var THEMES = [
+    { id: 'dawn',    name: '晨雾' },
+    { id: 'celadon', name: '青瓷' },
+    { id: 'night',   name: '深夜' }
+  ];
+  var KEY = 'tz-theme';
+  var theme = 'dawn';
+  try {
+    var qt = new URLSearchParams(location.search).get('theme');
+    theme = qt || localStorage.getItem(KEY) || 'dawn';
+  } catch (e) {}
+  if (!THEMES.some(function (t) { return t.id === theme; })) theme = 'dawn';
+
+  function applyTheme(id) {
+    theme = id;
+    document.documentElement.setAttribute('data-theme', id);
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+    var t = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
+    var btn = document.getElementById('kTheme');
+    if (btn) btn.textContent = t.name;
+  }
+  applyTheme(theme);
+
+  function cycleTheme() {
+    var i = 0;
+    THEMES.forEach(function (t, k) { if (t.id === theme) i = k; });
+    var next = THEMES[(i + 1) % THEMES.length];
+    applyTheme(next.id);
+    TZ.flash('换成「' + next.name + '」');
+  }
+
+  /* ---------- 照片 ---------- */
+  function setPhoto(url) {
+    var img = $('photo');
+    if (img.dataset.src === url) return;
+    img.dataset.src = url;
+    var probe = new Image();
+    probe.onload = function () {
+      img.classList.add('loading');
+      setTimeout(function () {
+        img.src = url;
+        img.classList.remove('loading');
+      }, 60);
+    };
+    probe.onerror = function () {
+      if (url.indexOf('moscow.jpg') < 0) setPhoto('assets/photos/moscow.jpg');
+    };
+    probe.src = url;
+  }
+
   function dkey(tz) {
     return new Intl.DateTimeFormat('en-CA', {
       timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
     }).format(new Date());
-  }
-
-  /* 城市不同，清晨的光也不同：按城市名给照片一点点色偏，别让它永远是同一张莫斯科 */
-  function tint(tz) {
-    var h = 0, i;
-    for (i = 0; i < tz.length; i++) h = (h * 31 + tz.charCodeAt(i)) % 997;
-    var deg = (h % 44) - 22;
-    var sat = 0.9 + (h % 7) / 50;
-    var bri = 0.95 + (h % 5) / 60;
-    return 'hue-rotate(' + deg + 'deg) saturate(' + sat + ') brightness(' + bri + ') contrast(.98)';
   }
 
   TZ.init(function (v) {
@@ -309,9 +430,9 @@
     $('verdict').textContent = v.verdict;
     $('levelTxt').textContent = v.levelName;
     $('timeLabel').textContent = v.sceneLabel + '时间';
-    $('photo').style.filter = tint(v.cityTz);
+    setPhoto(v.photo);
     $('shareLink').href = 'share.html?w=' + encodeURIComponent(v.hereTime) + '&s=' + v.sceneId +
-      '&h=' + encodeURIComponent(v.hereTz) + '&c=' + encodeURIComponent(v.cityTz);
+      '&h=' + encodeURIComponent(v.hereTz) + '&c=' + encodeURIComponent(v.cityTz) + '&theme=' + theme;
 
     var wi = $('wakeInput');
     if (wi && document.activeElement !== wi) wi.value = v.hereTime;
@@ -378,6 +499,7 @@
       $('kCity').addEventListener('click', function () { TZ.shuffle(); });
       $('kNow').addEventListener('click', function () { TZ.setWake(TZ.compute().hereTime); });
       $('kCopy').addEventListener('click', function () { TZ.copy(); });
+      $('kTheme').addEventListener('click', cycleTheme);
     } else {
       $('hereSel').value = v.hereTz;
     }
