@@ -5,128 +5,48 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>分享卡 · 时区移民局</title>
 <style>
-  :root{
-    --led:#5bff9d;
-    --led-pale:#c9ffdc;
-    --dim:#3f9f68;
-  }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:#000;font-family:"Consolas","DejaVu Sans Mono","PingFang SC",monospace;
+    background:linear-gradient(168deg,#fdeff0 0%,#f9e4e6 38%,#f3e2ef 72%,#e9e3f6 100%);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:16px;
-    padding:24px 16px 28px;
+    align-items:center;justify-content:center;gap:18px;
+    padding:22px 16px 26px;position:relative;overflow-x:hidden;
   }
-  .stage{width:540px;height:720px}
-  .shot{width:100%;height:auto;display:block}
-  .card{display:none}
+  .blob{position:fixed;border-radius:50%;filter:blur(62px);pointer-events:none;opacity:.5;z-index:0}
+  .b1{width:320px;height:320px;background:#ffc9d4;top:-110px;left:-90px}
+  .b2{width:300px;height:300px;background:#ffdcc4;bottom:-100px;right:-80px}
 
-  .card{
-    width:540px;height:720px;position:relative;overflow:hidden;
-    background:
-      radial-gradient(120% 80% at 50% -12%, #07180f 0%, #040a07 45%, #000 100%);
-    color:var(--led);
-    padding:34px 40px 30px;
-    display:flex;flex-direction:column;
-  }
-  .card::after{
-    content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;
-    background:repeating-linear-gradient(to bottom, rgba(0,0,0,.6) 0 1px, transparent 1px 3px);
-  }
-  .card::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(104deg, rgba(255,255,255,.06) 0%, transparent 34%);
-  }
+  .stage{width:540px;height:720px;position:relative;z-index:1;
+    border-radius:6px;overflow:hidden;
+    box-shadow:0 40px 70px -40px rgba(150,100,120,.55);}
+  .shot{width:100%;height:100%;display:block}
 
-  .top{display:flex;justify-content:space-between;align-items:baseline;
-    font-size:11px;letter-spacing:.22em;color:#2f7a4d}
-  .top b{color:#6fd694;font-weight:400}
-
-  .mid{flex:1;display:flex;flex-direction:column;justify-content:center}
-
-  .time{
-    font-size:148px;line-height:.9;letter-spacing:.01em;color:var(--led);
-    text-shadow:0 0 18px rgba(91,255,157,.5),0 0 60px rgba(91,255,157,.2);
-    font-variant-numeric:tabular-nums;position:relative;
-  }
-  .time::after{
-    content:'';position:absolute;inset:0;
-    background-image:radial-gradient(circle at 3px 3px, #000 1.1px, transparent 1.5px);
-    background-size:6px 6px;opacity:.5;
-  }
-  .place{margin-top:12px;font-size:13px;letter-spacing:.26em;color:var(--dim)}
-  .place .flag{color:#8ff5b8;border:1px solid rgba(91,255,157,.4);padding:1px 6px;margin-left:8px;letter-spacing:.06em}
-
-  .role{
-    font-family:"Songti SC","Noto Serif SC",serif;
-    font-size:52px;line-height:1.2;color:var(--led-pale);margin-top:10px;letter-spacing:.03em;
-    text-shadow:0 0 24px rgba(91,255,157,.28);
-  }
-  .kicker{margin-top:26px;font-size:11px;letter-spacing:.3em;color:#2f7a4d}
-  .line{margin-top:12px;font-size:17px;line-height:1.8;color:#57b374}
-  .meter{display:flex;gap:5px;margin-top:26px;max-width:300px}
-  .meter i{flex:1;height:5px;background:#0f291a}
-  .meter i.on{background:var(--led);box-shadow:0 0 10px rgba(91,255,157,.6)}
-  .level{margin-top:9px;font-size:11.5px;letter-spacing:.16em;color:#2f7a4d}
-  .level b{color:#8ff5b8;font-weight:400}
-  .verdict{
-    margin-top:26px;padding-left:14px;max-width:440px;
-    border-left:2px solid rgba(91,255,157,.4);
-    font-size:24px;line-height:1.55;color:#8fe5a4;letter-spacing:.04em;
-  }
-  .verdict b{color:var(--led);font-weight:400}
-
-  .foot{margin-top:auto;padding-top:18px;border-top:1px solid rgba(91,255,157,.14)}
-  .calc{font-size:14px;line-height:1.9;color:#7fe3a0;letter-spacing:.02em}
-  .calc b{color:var(--led);font-weight:400}
-  .tag{margin-top:10px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:#2f7a4d}
-  .bar{display:flex;align-items:center;gap:10px}
+  .bar{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
   .bar button,.bar a{
-    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
-    font-size:13px;letter-spacing:.08em;padding:9px 18px;border-radius:6px;
-    cursor:pointer;text-decoration:none;transition:.15s;
+    font-family:inherit;font-size:13px;letter-spacing:.1em;
+    padding:10px 20px;border-radius:999px;cursor:pointer;text-decoration:none;
+    border:1px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.55);
+    color:#8e5c6d;
+    box-shadow:0 16px 30px -20px rgba(160,110,130,.7);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    transition:.16s;
   }
-  .bar button{background:rgba(91,255,157,.14);border:1px solid rgba(91,255,157,.45);color:#8ff5b8}
-  .bar button:hover{background:rgba(91,255,157,.24);color:#c9ffdc}
-  .bar a{background:transparent;border:1px solid rgba(91,255,157,.18);color:#3f9f68}
-  .bar a:hover{color:#8ff5b8;border-color:rgba(91,255,157,.4)}
-  .tip{font-size:11px;color:#2f5c42;letter-spacing:.1em;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+  .bar button:hover,.bar a:hover{background:rgba(255,255,255,.82);color:#a8546a}
+  .tip{font-size:10.5px;letter-spacing:.12em;color:#b39aa4;position:relative;z-index:1}
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
-<div class="card">
-  <div class="top">
-    <span><b>时区移民局</b> · TIMEZONE IMMIGRATION</span>
-    <span id="date">12.03</span>
-  </div>
+<div class="blob b1"></div><div class="blob b2"></div>
 
-  <div class="mid">
-    <div class="time" id="cityT">08:07</div>
-    <div class="place"><span id="where">MOSCOW · UTC+3</span><span class="flag" id="flag" style="display:none">次日</span></div>
-
-    <div class="kicker"><span id="sceneTag">MORNING</span> · 今日身份</div>
-    <div class="role" id="role">战斗民族</div>
-    <div class="line" id="line">伏特加还没醒，你先醒了。</div>
-
-    <div class="meter" id="meter"></div>
-    <div class="level"><b id="levelTxt">已换国籍</b></div>
-
-    <div class="verdict" id="verdict"></div>
-  </div>
-
-  <div class="foot">
-    <div class="calc">你在 <b id="hereName">上海</b> <b id="wakeT">13:07</b> 才<span id="verb">起床</span>，<br>可<span id="cityN2">莫斯科</span>这会儿才 <b id="cityT2">08:07</b>。</div>
-    <div class="tag"><span>#时区移民局</span><span>本机生成</span></div>
-  </div>
-</div>
-</div>
+<div class="stage" id="stage"></div>
 
 <div class="bar">
   <button id="dl" type="button">下载图片</button>
-  <a href="index.html">← 回到钟上</a>
+  <a href="index.html">← 回到首页</a>
 </div>
-<div class="tip">点按钮存 1080×1440，也可以直接右键卡片另存</div>
+<div class="tip">点按钮存 1080×1440，也可以直接右键另存</div>
 
 <script src="core.js"></script>
 <script>
@@ -137,157 +57,224 @@
   if (q.get('s')) TZ.setScene(q.get('s'));
   if (q.get('c')) TZ.setPick(q.get('c'));
 })();
+
 var view = null;
+var photo = null;
+var PHOTO_SRC = 'assets/moscow-dawn.jpg';
 
 function fitStage() {
   var st = document.getElementById('stage');
-  var k = Math.min(1, (window.innerWidth - 36) / 540, (window.innerHeight - 150) / 720);
+  var k = Math.min(1, (window.innerWidth - 32) / 540, (window.innerHeight - 160) / 720);
   st.style.zoom = k;
 }
 fitStage();
 window.addEventListener('resize', fitStage);
 
-function collectCSS() {
-  var out = '';
-  for (var i = 0; i < document.styleSheets.length; i++) {
-    try {
-      var rules = document.styleSheets[i].cssRules;
-      for (var j = 0; j < rules.length; j++) out += rules[j].cssText + '\n';
-    } catch (e) {}
-  }
-  return out;
+function loadPhoto() {
+  return new Promise(function (res) {
+    if (photo) return res(photo);
+    var im = new Image();
+    im.onload = function () { photo = im; res(im); };
+    im.onerror = function () { res(null); };
+    im.src = PHOTO_SRC;
+  });
 }
 
-function renderCard() {
+function tintOf(tz) {
+  var h = 0, i;
+  for (i = 0; i < tz.length; i++) h = (h * 31 + tz.charCodeAt(i)) % 997;
+  var deg = (h % 44) - 22;
+  var sat = 0.9 + (h % 7) / 50;
+  var bri = 0.95 + (h % 5) / 60;
+  return 'hue-rotate(' + deg + 'deg) saturate(' + sat + ') brightness(' + bri + ') contrast(.98)';
+}
+
+function rr(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+
+async function renderCard() {
   var v = view || TZ.compute();
   var S = 2, W = 540, H = 720;
+  var img = await loadPhoto();
+
   var c = document.createElement('canvas');
   c.width = W * S; c.height = H * S;
   var g = c.getContext('2d');
   g.scale(S, S);
 
-  var MONO = '"Consolas","DejaVu Sans Mono",monospace';
-  var SERIF = '"Songti SC","Noto Serif SC",SimSun,serif';
+  var SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC",SimSun,serif';
+  var SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
 
-  var bg = g.createRadialGradient(W / 2, -86, 0, W / 2, -86, 760);
-  bg.addColorStop(0, '#07180f'); bg.addColorStop(.45, '#040a07'); bg.addColorStop(1, '#000');
+  /* 背景：同款粉色晨雾 */
+  var bg = g.createLinearGradient(0, 0, W * .5, H);
+  bg.addColorStop(0, '#fdeff0'); bg.addColorStop(.36, '#f9e4e6');
+  bg.addColorStop(.72, '#f3e2ef'); bg.addColorStop(1, '#e9e3f6');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
-  var sheen = g.createLinearGradient(0, 0, 380, 300);
-  sheen.addColorStop(0, 'rgba(255,255,255,.055)');
-  sheen.addColorStop(.36, 'rgba(255,255,255,0)');
-  g.fillStyle = sheen; g.fillRect(0, 0, W, H);
+  function glow(cx, cy, r, col, a) {
+    var rg = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, col.replace('ALPHA', a));
+    rg.addColorStop(1, col.replace('ALPHA', 0));
+    g.fillStyle = rg; g.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+  glow(90, -40, 260, 'rgba(255,190,205,ALPHA)', .55);
+  glow(490, 760, 240, 'rgba(255,220,196,ALPHA)', .5);
+  glow(540, 250, 220, 'rgba(220,207,248,ALPHA)', .35);
 
   function setFont(size, fam, sp) {
-    g.font = size + 'px ' + (fam || MONO);
+    g.font = size + 'px ' + fam;
     try { g.letterSpacing = (sp || 0) + 'px'; } catch (e) {}
   }
-  function txt(t, px, py, size, color, sp, align, fam) {
-    g.save(); setFont(size, fam, sp); g.fillStyle = color;
+  function txt(t, x, y, size, color, sp, align, fam) {
+    g.save(); setFont(size, fam || SANS, sp); g.fillStyle = color;
     g.textAlign = align || 'left'; g.textBaseline = 'alphabetic';
-    g.fillText(t, px, py); g.restore();
+    g.fillText(t, x, y); g.restore();
   }
-  function runs(list, px, py, size, sp) {
-    g.save(); setFont(size, MONO, sp); g.textBaseline = 'alphabetic';
-    var cx = px;
-    for (var i = 0; i < list.length; i++) {
-      g.fillStyle = list[i][1];
-      g.fillText(list[i][0], cx, py);
-      cx += g.measureText(list[i][0]).width;
-    }
-    g.restore();
-    return cx;
-  }
-  function width(t, size, sp, fam) {
-    g.save(); setFont(size, fam, sp); var w = g.measureText(t).width; g.restore();
-    return w;
+  function widthOf(t, size, sp, fam) {
+    g.save(); setFont(size, fam || SANS, sp);
+    var w = g.measureText(t).width; g.restore(); return w;
   }
 
   var d = new Date();
-  txt('时区移民局 · TIMEZONE IMMIGRATION', 40, 47, 11, '#2f7a4d', 2.4);
-  txt((d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0'), 500, 47, 11, '#2f7a4d', 2.4, 'right');
+  var dateStr = (d.getMonth() + 1) + '.' + String(d.getDate()).padStart(2, '0');
 
-  var layer = document.createElement('canvas');
-  layer.width = W * S; layer.height = H * S;
-  var lg = layer.getContext('2d');
-  lg.scale(S, S);
-  lg.font = '148px ' + MONO;
-  try { lg.letterSpacing = '1.5px'; } catch (e) {}
-  lg.textBaseline = 'alphabetic';
-  lg.fillStyle = '#5bff9d';
-  lg.shadowColor = 'rgba(91,255,157,.55)'; lg.shadowBlur = 22;
-  lg.fillText(v.cityTime, 40, 222);
-  lg.shadowColor = 'rgba(91,255,157,.28)'; lg.shadowBlur = 60;
-  lg.fillText(v.cityTime, 40, 222);
-  lg.shadowBlur = 0;
-  lg.globalCompositeOperation = 'destination-out';
-  lg.fillStyle = '#000';
-  for (var gy = 96; gy < 254; gy += 5) {
-    for (var gx = 34; gx < 472; gx += 5) {
-      lg.beginPath(); lg.arc(gx, gy, 0.85, 0, 6.2832); lg.fill();
-    }
-  }
-  g.drawImage(layer, 0, 0, W, H);
+  /* 顶部 */
+  txt(v.hereName + '  ' + v.hereTime, 40, 40, 12, '#a98d97', 2);
+  txt('对表 ' + v.sceneTarget, 500, 40, 12, '#a98d97', 2, 'right');
 
-  var placeT = v.cityEn + '  ·  ' + v.cityOffset;
-  txt(placeT, 40, 258, 13, '#3f9f68', 3.2);
-  try {
-    var fmt = function (tz) {
-      return new Intl.DateTimeFormat('en-CA', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
-    };
-    var fa = fmt(v.hereTz), fb = fmt(v.cityTz);
-    if (fb !== fa) txt(fb > fa ? '次日' : '前一日', 40 + width(placeT, 13, 3.2) + 14, 258, 10.5, '#8ff5b8', 0);
-  } catch (e) {}
-
-  var tagMap = {wake: 'MORNING', lunch: 'NOON', off: 'CLOCK OUT', dinner: 'DINNER', sleep: 'NIGHT'};
-  txt((tagMap[v.sceneId] || 'DAY') + '  ·  今日身份', 40, 292, 11, '#2f7a4d', 3);
-
+  /* 玻璃卡 */
+  var CX = 40, CY = 58, CW = 460, CH = 548;
   g.save();
-  g.shadowColor = 'rgba(91,255,157,.28)'; g.shadowBlur = 20;
-  txt(v.role, 40, 364, 52, '#c9ffdc', 1.6, 'left', SERIF);
+  g.shadowColor = 'rgba(160,110,130,.45)'; g.shadowBlur = 46; g.shadowOffsetY = 20;
+  rr(g, CX, CY, CW, CH, 32);
+  var cardBg = g.createLinearGradient(CX, CY, CX + CW, CY + CH);
+  cardBg.addColorStop(0, 'rgba(255,255,255,.56)');
+  cardBg.addColorStop(.5, 'rgba(255,240,243,.40)');
+  cardBg.addColorStop(1, 'rgba(250,238,247,.46)');
+  g.fillStyle = cardBg;
+  g.fill();
   g.restore();
 
-  txt(v.line, 40, 398, 17, '#57b374', 0);
+  g.save();
+  rr(g, CX, CY, CW, CH, 32);
+  g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 1.5; g.stroke();
+  g.restore();
 
+  /* 照片 */
+  var PX = CX + 9, PY = CY + 9, PW = CW - 18, PH = Math.round(PW * 0.75);
+  g.save();
+  rr(g, PX, PY, PW, PH, 25); g.clip();
+  if (img) {
+    g.filter = tintOf(v.cityTz);
+    var ir = img.width / img.height, tr = PW / PH, sw, sh, sx, sy;
+    if (ir > tr) { sh = img.height; sw = sh * tr; sx = (img.width - sw) / 2; sy = 0; }
+    else { sw = img.width; sh = sw / tr; sx = 0; sy = (img.height - sh) / 2; }
+    g.drawImage(img, sx, sy, sw, sh, PX, PY, PW, PH);
+    g.filter = 'none';
+  } else {
+    var pg = g.createLinearGradient(PX, PY, PX, PY + PH);
+    pg.addColorStop(0, '#f6d9d6'); pg.addColorStop(1, '#d9c6d0');
+    g.fillStyle = pg; g.fillRect(PX, PY, PW, PH);
+  }
+  /* 内侧压暗，边缘更贴玻璃 */
+  var vin = g.createLinearGradient(PX, PY + PH * .55, PX, PY + PH);
+  vin.addColorStop(0, 'rgba(60,30,30,0)'); vin.addColorStop(1, 'rgba(60,30,30,.22)');
+  g.fillStyle = vin; g.fillRect(PX, PY, PW, PH);
+  g.restore();
+
+  /* 邮戳 */
+  var mx = PX + PW - 58, my = PY + 56;
+  g.save();
+  g.translate(mx, my); g.rotate(-10 * Math.PI / 180);
+  g.beginPath(); g.arc(0, 0, 42, 0, 6.2832);
+  g.fillStyle = 'rgba(70,45,50,.16)'; g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.72)'; g.lineWidth = 1.2; g.stroke();
+  g.shadowColor = 'rgba(45,25,30,.45)'; g.shadowBlur = 8;
+  txt(v.cityEn.length > 10 ? v.cityEn.slice(0, 10) : v.cityEn, 0, -6, 9.5, 'rgba(255,255,255,.98)', 1.4, 'center', SERIF);
+  txt(dateStr, 0, 8, 9, 'rgba(255,255,255,.94)', 1.2, 'center');
+  txt('ARRIVED', 0, 21, 8, 'rgba(255,255,255,.9)', 1.6, 'center');
+  g.restore();
+
+  /* 时间片 */
+  var pillX = PX + 13, pillY = PY + PH - 70, pillH = 56;
+  var timeTxt = v.cityTime, cityTxt = v.cityName, utcTxt = v.cityOffset;
+  var tw = widthOf(timeTxt, 30, .5), cw2 = Math.max(widthOf(cityTxt, 15, 1.4), widthOf(utcTxt, 12, 1.2));
+  var pillW = 18 + tw + 14 + cw2 + 18;
+  g.save();
+  g.shadowColor = 'rgba(70,40,45,.42)'; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  rr(g, pillX, pillY, pillW, pillH, 17);
+  g.fillStyle = 'rgba(255,253,252,.94)'; g.fill();
+  g.restore();
+  txt(timeTxt, pillX + 16, pillY + 37, 30, '#57323f', .5);
+  txt(cityTxt, pillX + 16 + tw + 14, pillY + 27, 15, '#8e4f63', 1.4);
+  txt(utcTxt, pillX + 16 + tw + 14, pillY + 44, 12, '#a3747f', 1.2);
+
+  /* 次日标记 */
+  try {
+    var fmt = function (tz) {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    };
+    var fa = fmt(v.hereTz), fb = fmt(v.cityTz);
+    if (fb !== fa) {
+      var tagT = fb > fa ? '次日' : '前一日';
+      var tW = widthOf(tagT, 12, 1.6) + 20;
+      rr(g, PX + 13, PY + 13, tW, 26, 9);
+      g.fillStyle = 'rgba(70,40,50,.34)'; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1; g.stroke();
+      txt(tagT, PX + 23, PY + 31, 12, '#ffffff', 1.6);
+    }
+  } catch (e) {}
+
+  /* 文字区 */
+  var IX = CX + 22, IY = PY + PH + 44;
+  txt(v.verdict, IX - 4, IY, 42, '#432b36', 1.4, 'left', SERIF);
+
+  IY += 34;
+  g.fillStyle = '#d9b3bd';
+  g.fillRect(IX - 4, IY - 5, 18, 1.2);
+  txt(v.role, IX + 22, IY, 16, '#a8546a', 2);
+
+  IY += 36;
+  txt(v.line, IX - 4, IY, 17.5, '#8d717d', .6);
+
+  IY += 34;
   for (var i = 0; i < v.levelCount; i++) {
     var on = i <= v.levelIndex;
+    var bw = (CW - 44 - (v.levelCount - 1) * 6) / v.levelCount;
     g.save();
-    if (on) { g.shadowColor = 'rgba(91,255,157,.6)'; g.shadowBlur = 10; }
-    g.fillStyle = on ? '#5bff9d' : '#0f291a';
-    g.fillRect(40 + i * 60, 418, 55, 5);
+    if (on) { g.shadowColor = 'rgba(201,116,138,.5)'; g.shadowBlur = 8; }
+    g.fillStyle = on ? '#c9748a' : 'rgba(170,130,140,.22)';
+    rr(g, IX - 4 + i * (bw + 6), IY, bw, 4.5, 2.2); g.fill();
     g.restore();
   }
 
-  txt(v.levelName, 40, 447, 11.5, '#8ff5b8', 1.8);
+  IY += 26;
+  txt(v.levelName, IX - 4, IY, 13, '#a8546a', 2.4);
 
-  g.fillStyle = 'rgba(91,255,157,.4)'; g.fillRect(40, 468, 2, 46);
-  var head = v.verdict.replace(/。$/, '');
-  var hx = runs([[head, '#5bff9d'], ['。', '#8fe5a4']], 54, 496, 24, 1.2);
-
-  g.fillStyle = 'rgba(91,255,157,.14)'; g.fillRect(40, 552, 460, 1);
-  runs([['你在 ', '#7fe3a0'], [v.hereName, '#5bff9d'], [' ', '#7fe3a0'], [v.hereTime, '#5bff9d'],
-        [' 才' + v.sceneVerb + '，', '#7fe3a0']], 40, 578, 14, 0);
-  runs([['可', '#7fe3a0'], [v.cityName, '#7fe3a0'], ['这会儿才 ', '#7fe3a0'], [v.cityTime, '#5bff9d'],
-        ['。', '#7fe3a0']], 40, 604, 14, 0);
-  txt('#时区移民局', 40, 648, 11, '#2f7a4d', 2);
-  txt('本机生成', 500, 648, 11, '#2f7a4d', 2, 'right');
-
-  g.fillStyle = 'rgba(0,0,0,.13)';
-  for (var sy = 0; sy < H; sy += 3) g.fillRect(0, sy, W, 1);
+  /* 底部 */
+  txt('时区移民局  ·  TIMEZONE IMMIGRATION', 40, 700, 11, '#a98d97', 2.2);
+  txt(dateStr, 500, 700, 11, '#a98d97', 2.2, 'right');
 
   return c;
 }
 
-function paint() {
+async function paint() {
   var stage = document.getElementById('stage');
-  var c = renderCard();
+  var c = await renderCard();
   c.className = 'shot';
   stage.innerHTML = '';
   stage.appendChild(c);
 }
 
-function downloadCard() {
-  var c = renderCard();
+async function downloadCard() {
+  var c = await renderCard();
   c.toBlob(function (b) {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(b);
@@ -297,44 +284,13 @@ function downloadCard() {
   }, 'image/png');
 }
 
-document.getElementById('dl').addEventListener('click', downloadCard);
+document.getElementById('dl').addEventListener('click', function () {
+  downloadCard();
+  TZ.flash('正在保存 1080×1440');
+});
 
 TZ.init(function (v) {
   view = v;
-  var $ = function (id) { return document.getElementById(id); };
-  $('cityT').textContent = v.cityTime;
-  $('cityT2').textContent = v.cityTime;
-  $('where').textContent = v.cityEn + ' · ' + v.cityOffset;
-  $('role').textContent = v.role;
-  $('line').textContent = v.line;
-  $('hereName').textContent = v.hereName;
-  $('wakeT').textContent = v.hereTime;
-  $('levelTxt').textContent = v.levelName;
-  $('verdict').innerHTML = v.verdictHtml;
-  $('verb').textContent = v.sceneVerb;
-  $('cityN2').textContent = v.cityName;
-  $('sceneTag').textContent = ({wake:'MORNING', lunch:'NOON', off:'CLOCK OUT', dinner:'DINNER', sleep:'NIGHT'})[v.sceneId] || 'DAY';
-
-  var m = $('meter'); m.innerHTML = '';
-  for (var i = 0; i < v.levelCount; i++) {
-    var b = document.createElement('i');
-    if (i <= v.levelIndex) b.className = 'on';
-    m.appendChild(b);
-  }
-
-  var now = new Date();
-  $('date').textContent = (now.getMonth() + 1) + '.' + String(now.getDate()).padStart(2, '0');
-
-  function dk(tz) {
-    return new Intl.DateTimeFormat('en-CA', {timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
-  }
-  var a = dk(v.hereTz), b = dk(v.cityTz);
-  if (b !== a) {
-    var f = $('flag');
-    f.style.display = 'inline';
-    f.textContent = b > a ? '次日' : '前一日';
-  }
-
   paint();
 });
 </script>
