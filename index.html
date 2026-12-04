@@ -357,6 +357,11 @@
     mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.55) 84%,rgba(0,0,0,0) 100%);
   }
   html[data-theme="night"] .photo img{filter:brightness(.68) saturate(.72) contrast(1.08)}
+  html[data-theme="night"] .photo.isNight img{filter:brightness(.92) saturate(.9) contrast(1.04)}
+  html[data-theme="night"] .photo.isNight::after{
+    background:linear-gradient(180deg,rgba(38,30,52,0) 0%,rgba(24,19,36,.2) 62%,rgba(22,18,32,.72) 100%);
+  }
+  html[data-theme="celadon"] .photo.isNight img{filter:saturate(1.02) contrast(1.02) brightness(1)}
   html[data-theme="night"] .photo::after{
     box-shadow:none;
     background:linear-gradient(180deg,rgba(38,30,52,.12) 0%,rgba(24,19,36,.34) 62%,rgba(22,18,32,.72) 100%);
@@ -494,7 +499,7 @@
   }
 
   /* ---------- 照片 ---------- */
-  function setPhoto(url) {
+  function setPhoto(url, fallback) {
     var img = $('photo');
     if (img.dataset.src === url) return;
     img.dataset.src = url;
@@ -507,7 +512,8 @@
       }, 60);
     };
     probe.onerror = function () {
-      if (url.indexOf('moscow.jpg') < 0) setPhoto('assets/photos/moscow.jpg');
+      if (fallback) setPhoto(fallback);
+      else if (url.indexOf('moscow.jpg') < 0) setPhoto('assets/photos/moscow.jpg');
     };
     probe.src = url;
   }
@@ -531,7 +537,8 @@
     $('verdict').textContent = v.verdict;
     $('levelTxt').textContent = v.levelName;
     $('timeLabel').textContent = v.sceneLabel + '时间';
-    setPhoto(v.photo);
+    setPhoto(v.isNight ? v.photoNight : v.photo, v.photo);
+    $('photo').parentNode.classList.toggle('isNight', v.isNight);
     $('shareLink').href = 'share.html?w=' + encodeURIComponent(v.hereTime) + '&s=' + v.sceneId +
       '&h=' + encodeURIComponent(v.hereTz) + '&c=' + encodeURIComponent(v.cityTz) + '&theme=' + theme;
 

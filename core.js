@@ -221,6 +221,8 @@
       cityName: city.cn,
       cityEn: enName(city.tz),
       photo: 'assets/photos/' + (city.p || 'moscow') + '.jpg',
+      photoNight: 'assets/photos/night/' + (city.p || 'moscow') + '.jpg',
+      isNight: (parseInt(cityTime.slice(0, 2), 10) >= 19 || parseInt(cityTime.slice(0, 2), 10) < 6),
       cityTime: cityTime,
       cityOffset: offsetLabel(city.tz, now),
       role: city.role,

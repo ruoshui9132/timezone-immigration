@@ -151,7 +151,12 @@ function rr(g, x, y, w, h, r) {
 async function renderCard() {
   var v = view || TZ.compute();
   var S = 2, W = 540, H = 720;
-  var img = await loadPhoto(v.photo || 'assets/photos/moscow.jpg');
+  var dayUrl = v.photo || 'assets/photos/moscow.jpg';
+  var isSleep = !!v.isNight;
+  var photoUrl = (isSleep && v.photoNight) ? v.photoNight : dayUrl;
+  var bright = isSleep ? Math.min(1, P.bright + .22) : P.bright;
+  var img = await loadPhoto(photoUrl);
+  if (!img && photoUrl !== dayUrl) img = await loadPhoto(dayUrl);
 
   var c = document.createElement('canvas');
   c.width = W * S; c.height = H * S;
@@ -193,7 +198,7 @@ async function renderCard() {
     g.save();
     rr(g, x, y, w, h, r); g.clip();
     if (img) {
-      g.filter = 'brightness(' + P.bright + ') saturate(.95) contrast(.98)';
+      g.filter = 'brightness(' + bright + ') saturate(.95) contrast(.98)';
       var ir = img.width / img.height, tr = w / h, sw, sh, sx, sy;
       if (ir > tr) { sh = img.height; sw = sh * tr; sx = (img.width - sw) / 2; sy = 0; }
       else { sw = img.width; sh = sw / tr; sx = 0; sy = (img.height - sh) / 2; }
